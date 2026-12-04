@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Pixel | Sites web pour salons et barbiers</title>
+<meta name="description" content="Atlas Pixel crée des sites d'une page pour salons de coiffure et barbiers au Maroc. Bouton WhatsApp, Google Maps, prix, photos, français et arabe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1020;--ink2:#151a31;--line:#262d4d;--sand:#f1e6d3;--mute:#9aa0bd;--sun:#f2b04a;--clay:#d9663b;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--sand);font:400 17px/1.6 Manrope,Cairo,sans-serif;overflow-x:hidden}
+[dir=rtl] body,[dir=rtl] .serif{font-family:Cairo,sans-serif}
+.serif{font-family:Fraunces,Cairo,serif;font-weight:400;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);background:rgba(13,16,32,.7);border-bottom:1px solid rgba(38,45,77,.6)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo i{display:grid;grid-template-columns:repeat(3,6px);gap:2px}
+.logo i b{width:6px;height:6px;background:var(--sun)}
+.logo i b:nth-child(1),.logo i b:nth-child(2),.logo i b:nth-child(4){opacity:0}
+nav{display:flex;gap:26px;align-items:center;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--sand)}
+.lang{border:1px solid var(--line);background:none;color:var(--sand);padding:6px 12px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.lang:hover{border-color:var(--sun)}
+@media(max-width:760px){nav a.nl{display:none}}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:64px;overflow:hidden}
+#px{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin-bottom:22px}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h1{font-size:clamp(40px,7.4vw,92px);line-height:1.02;max-width:11.5em}
+h1 em{font-style:italic;color:var(--sun)}
+.sub{max-width:34em;margin:26px 0 36px;color:#cfc6b6;font-size:19px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:700;transition:.25s;border:1px solid transparent}
+.btn.p{background:var(--sun);color:#1a1405}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(242,176,74,.6)}
+.btn.g{border-color:var(--line);color:var(--sand)}
+.btn.g:hover{border-color:var(--sand)}
+section{padding:120px 0;position:relative}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.08;max-width:14em;margin-bottom:18px}
+.lead{color:var(--mute);max-width:36em;margin-bottom:56px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--sun);transform:translateY(-4px)}
+.card .n{font-family:Fraunces,serif;font-size:14px;color:var(--sun);margin-bottom:34px;display:block}
+.card h3{font-size:22px;margin-bottom:10px;font-weight:700}
+.card p{color:var(--mute);font-size:16px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media(max-width:860px){.demo{grid-template-columns:1fr;gap:50px}}
+.phone{width:min(300px,100%);margin:0 auto;aspect-ratio:9/18;border-radius:38px;border:8px solid #222844;background:#0a0a0a;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px var(--line);transform:rotate(-3deg);transition:.5s}
+.phone:hover{transform:rotate(0)}
+.phone .scr{position:absolute;inset:0;padding:22px 18px;background:linear-gradient(#17120b,#0a0a0a);color:#e9dcc3;font-family:Fraunces,serif;overflow:hidden}
+.phone .scr small{font:600 9px Manrope;letter-spacing:.2em;color:#c9a35a;display:block;margin-top:14px}
+.phone .scr h4{font-weight:400;font-size:30px;line-height:1;margin:10px 0 14px}
+.phone .pole{width:26px;height:120px;border-radius:13px;margin:6px 0 0 auto;background:repeating-linear-gradient(135deg,#e9dcc3 0 8px,#b3382c 8px 16px,#2b4a8a 16px 24px);background-size:34px 34px;animation:spin 3s linear infinite;box-shadow:inset -5px 0 8px rgba(0,0,0,.35)}
+@keyframes spin{to{background-position:0 34px}}
+.phone .row{display:flex;justify-content:space-between;font:500 11px Manrope;border-top:1px solid #3a2f1a;padding:9px 0}
+.phone .wa{position:absolute;left:18px;right:18px;bottom:20px;background:#25d366;color:#05230f;font:700 12px Manrope;text-align:center;padding:12px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{border:1px solid var(--line);padding:8px 16px;border-radius:99px;font-size:14px;color:#cfc6b6}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{padding:34px 28px 10px 0;counter-increment:s;border-right:1px solid var(--line);padding-inline-start:28px}
+.step:first-child{padding-inline-start:0}
+.step:last-child{border-right:0}
+@media(max-width:860px){.step{border-right:0;border-bottom:1px solid var(--line);padding:28px 0}}
+.step::before{content:"0" counter(s);font-family:Fraunces,serif;font-size:56px;color:var(--sun);display:block;line-height:1;margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.pc{border:1px solid var(--line);border-radius:var(--r);padding:36px;background:var(--ink2)}
+.pc.f{background:linear-gradient(160deg,#2a2112,var(--ink2));border-color:var(--sun)}
+.pc h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+[dir=rtl] .pc h3{letter-spacing:0}
+.pc .amt{font-family:Fraunces,Cairo,serif;font-size:44px;margin-bottom:18px}
+.pc ul{list-style:none;padding:0;color:#cfc6b6;display:grid;gap:10px}
+.pc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--sun);margin-inline-end:12px}
+.cta{text-align:center;padding:140px 0}
+.cta h2{margin:0 auto 18px}
+.cta .btns{justify-content:center;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>ATLAS PIXEL</span></a>
+<nav><a class="nl" href="#work" data-i="n1">Ce qu'on fait</a><a class="nl" href="#demo" data-i="n2">Démo</a><a class="nl" href="#price" data-i="n3">Tarifs</a><button class="lang" id="lang">العربية</button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<canvas id="px"></canvas>
+<div class="wrap">
+<p class="eyebrow" data-i="eb">Atlas Pixel · Studio web · Maroc</p>
+<h1 class="serif" data-i="h1" data-html>Votre salon mérite d'être <em>trouvé</em> avant d'être visité.</h1>
+<p class="sub" data-i="sub">Un site d'une page, rapide, beau sur téléphone. Vos prix, vos photos, votre adresse et un bouton WhatsApp. Prêt en quelques jours.</p>
+<div class="btns"><a class="btn p" href="#contact" data-i="c1">Parler à Atlas Pixel</a><a class="btn g" href="#demo" data-i="c2">Voir un exemple</a></div>
+</div></div>
+
+<section id="work"><div class="wrap">
+<h2 class="serif rv" data-i="w_h">Tout ce qu'un client cherche, au même endroit.</h2>
+<p class="lead rv" data-i="w_p">Vos clients cherchent sur Google, puis sur leur téléphone. Si votre salon n'y est pas, ils vont chez le voisin.</p>
+<div class="grid3">
+<div class="card rv"><span class="n">01</span><h3 data-i="k1h">Réservation par WhatsApp</h3><p data-i="k1p">Un bouton, un message déjà écrit. Le client vous écrit en un geste.</p></div>
+<div class="card rv"><span class="n">02</span><h3 data-i="k2h">Carte, horaires, prix</h3><p data-i="k2p">Google Maps, horaires du jour et liste de prix claire. Fini les questions répétées.</p></div>
+<div class="card rv"><span class="n">03</span><h3 data-i="k3h">Français et arabe</h3><p data-i="k3p">Un bouton change la langue et le sens de lecture. Tout le quartier se sent chez lui.</p></div>
+</div></div></section>
+
+<section id="demo"><div class="wrap demo">
+<div>
+<h2 class="serif rv" data-i="d_h">Un exemple concret.</h2>
+<p class="lead rv" style="margin-bottom:0" data-i="d_p">Voici le site que nous avons créé pour un salon de barbier : pôle animé, galerie photos, tarifs, carte et WhatsApp. Le vôtre aura votre nom, vos couleurs et vos photos.</p>
+<div class="chips rv"><span data-i="t1">Pensé mobile d'abord</span><span data-i="t2">Chargement rapide</span><span data-i="t3">Sans abonnement caché</span></div>
+</div>
+<div class="phone rv"><div class="scr"><small>BARBER · KHENIFRA</small><h4>Salon<br>Said Tergui</h4><div class="pole"></div>
+<div class="row"><span>Coupe</span><span>30 DH</span></div><div class="row"><span>Barbe</span><span>20 DH</span></div><div class="row"><span>Coupe + barbe</span><span>45 DH</span></div>
+<div class="wa">WhatsApp</div></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="serif rv" data-i="s_h">Trois étapes, sans prise de tête.</h2>
+<div class="steps">
+<div class="step rv"><h3 data-i="s1h">Vous envoyez</h3><p data-i="s1p">Nom, numéro WhatsApp, adresse, prix et quelques photos. Un message suffit.</p></div>
+<div class="step rv"><h3 data-i="s2h">Nous construisons</h3><p data-i="s2p">Vous voyez votre site avant de payer. Nous changeons ce qui ne vous plaît pas.</p></div>
+<div class="step rv"><h3 data-i="s3h">Vous êtes en ligne</h3><p data-i="s3p">Votre lien à partager sur WhatsApp, Instagram et Google.</p></div>
+</div></div></section>
+
+<section id="price"><div class="wrap">
+<h2 class="serif rv" data-i="p_h">Des tarifs simples.</h2>
+<p class="lead rv" data-i="p_p">Un prix fixe, annoncé avant de commencer.</p>
+<div class="price">
+<div class="pc rv"><h3 data-i="p1t">Site une page</h3><div class="amt">[ prix à fixer ] DH</div><ul><li data-i="p1a">Design sur mesure</li><li data-i="p1b">Français et arabe</li><li data-i="p1c">WhatsApp, Maps, prix, photos</li></ul></div>
+<div class="pc f rv"><h3 data-i="p2t">Site + mise en ligne</h3><div class="amt">[ prix à fixer ] DH</div><ul><li data-i="p2a">Tout le site une page</li><li data-i="p2b">Nom de domaine et hébergement</li><li data-i="p2c">Modifications du premier mois</li></ul></div>
+</div></div></section>
+
+<section class="cta" id="contact"><div class="wrap">
+<h2 class="serif rv" data-i="f_h">Votre salon, en ligne cette semaine.</h2>
+<p class="lead rv" style="margin:0 auto" data-i="f_p">Écrivez-nous sur WhatsApp. Nous répondons le jour même.</p>
+<div class="btns rv"><a class="btn p" id="wa" href="#" data-i="f_b">Écrire sur WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© Atlas Pixel</span><span data-i="ft">Khénifra · Meknès · Maroc</span></div></footer>
+
+<script>
+const T={fr:{n1:"Ce qu'on fait",n2:"Démo",n3:"Tarifs",eb:"Atlas Pixel · Studio web · Maroc",h1:"Votre salon mérite d'être <em>trouvé</em> avant d'être visité.",sub:"Un site d'une page, rapide, beau sur téléphone. Vos prix, vos photos, votre adresse et un bouton WhatsApp. Prêt en quelques jours.",c1:"Parler à Atlas Pixel",c2:"Voir un exemple",w_h:"Tout ce qu'un client cherche, au même endroit.",w_p:"Vos clients cherchent sur Google, puis sur leur téléphone. Si votre salon n'y est pas, ils vont chez le voisin.",k1h:"Réservation par WhatsApp",k1p:"Un bouton, un message déjà écrit. Le client vous écrit en un geste.",k2h:"Carte, horaires, prix",k2p:"Google Maps, horaires du jour et liste de prix claire. Fini les questions répétées.",k3h:"Français et arabe",k3p:"Un bouton change la langue et le sens de lecture. Tout le quartier se sent chez lui.",d_h:"Un exemple concret.",d_p:"Voici le site que nous avons créé pour un salon de barbier : pôle animé, galerie photos, tarifs, carte et WhatsApp. Le vôtre aura votre nom, vos couleurs et vos photos.",t1:"Pensé mobile d'abord",t2:"Chargement rapide",t3:"Sans abonnement caché",s_h:"Trois étapes, sans prise de tête.",s1h:"Vous envoyez",s1p:"Nom, numéro WhatsApp, adresse, prix et quelques photos. Un message suffit.",s2h:"Nous construisons",s2p:"Vous voyez votre site avant de payer. Nous changeons ce qui ne vous plaît pas.",s3h:"Vous êtes en ligne",s3p:"Votre lien à partager sur WhatsApp, Instagram et Google.",p_h:"Des tarifs simples.",p_p:"Un prix fixe, annoncé avant de commencer.",p1t:"Site une page",p1a:"Design sur mesure",p1b:"Français et arabe",p1c:"WhatsApp, Maps, prix, photos",p2t:"Site + mise en ligne",p2a:"Tout le site une page",p2b:"Nom de domaine et hébergement",p2c:"Modifications du premier mois",f_h:"Votre salon, en ligne cette semaine.",f_p:"Écrivez-nous sur WhatsApp. Nous répondons le jour même.",f_b:"Écrire sur WhatsApp",ft:"Khénifra · Meknès · Maroc"},
+ar:{n1:"خدماتنا",n2:"نموذج",n3:"الأسعار",eb:"أطلس بيكسل · استوديو ويب · المغرب",h1:"صالونك يستحق أن <em>يُعثر عليه</em> قبل أن يُزار.",sub:"موقع من صفحة واحدة، سريع وجميل على الهاتف. أسعارك وصورك وعنوانك وزر واتساب. جاهز في أيام قليلة.",c1:"تحدث مع أطلس بيكسل",c2:"شاهد نموذجا",w_h:"كل ما يبحث عنه الزبون في مكان واحد.",w_p:"زبناؤك يبحثون في غوغل ثم على هواتفهم. إذا لم يكن صالونك هناك، يذهبون إلى جارك.",k1h:"الحجز عبر واتساب",k1p:"زر واحد ورسالة جاهزة. الزبون يراسلك بلمسة.",k2h:"الخريطة والمواعيد والأثمنة",k2p:"خريطة غوغل ومواعيد اليوم ولائحة أثمنة واضحة. لا مزيد من الأسئلة المكررة.",k3h:"الفرنسية والعربية",k3p:"زر واحد يغير اللغة واتجاه القراءة. كل الحي يشعر أنه في بيته.",d_h:"مثال حقيقي.",d_p:"هذا هو الموقع الذي أنجزناه لصالون حلاقة: عمود متحرك، معرض صور، أثمنة، خريطة وواتساب. موقعك سيحمل اسمك وألوانك وصورك.",t1:"مصمم للهاتف أولا",t2:"تحميل سريع",t3:"بدون اشتراك خفي",s_h:"ثلاث خطوات بسيطة.",s1h:"ترسل لنا",s1p:"الاسم ورقم واتساب والعنوان والأثمنة وبعض الصور. رسالة واحدة تكفي.",s2h:"نحن نبني",s2p:"ترى موقعك قبل أن تدفع. نغير كل ما لا يعجبك.",s3h:"تصبح على الإنترنت",s3p:"رابطك جاهز للمشاركة على واتساب وإنستغرام وغوغل.",p_h:"أثمنة بسيطة.",p_p:"ثمن ثابت يُعلن قبل البدء.",p1t:"موقع صفحة واحدة",p1a:"تصميم خاص بك",p1b:"الفرنسية والعربية",p1c:"واتساب، خريطة، أثمنة، صور",p2t:"موقع + نشر",p2a:"كل موقع الصفحة الواحدة",p2b:"اسم النطاق والاستضافة",p2c:"تعديلات الشهر الأول",f_h:"صالونك على الإنترنت هذا الأسبوع.",f_p:"راسلنا على واتساب. نجيب في نفس اليوم.",f_b:"راسلنا على واتساب",ft:"خنيفرة · مكناس · المغرب"}};
+const WA_NUMBER=""; // set the business number, digits only, e.g. 2126XXXXXXXX
+let L=localStorage.getItem('ap-lang')||'fr';
+function setLang(l){L=l;localStorage.setItem('ap-lang',l);const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v!==undefined){e.hasAttribute('data-html')?e.innerHTML=v:e.textContent=v}});
+document.getElementById('lang').textContent=l==='ar'?'Français':'العربية';
+const msg=l==='ar'?'السلام، أريد موقعا لصالوني':'Bonjour, je voudrais un site pour mon salon';
+document.getElementById('wa').href=WA_NUMBER?`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`:'#contact'}
+document.getElementById('lang').onclick=()=>setLang(L==='fr'?'ar':'fr');setLang(L);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// pixel Atlas ridge
+const cv=document.getElementById('px'),cx=cv.getContext('2d');let W,H,S,cols,rows,mx=-1,my=-1,t0=performance.now();
+function fit(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);S=W<640?14:18;cols=Math.ceil(W/S);rows=Math.ceil(H/S)}
+addEventListener('resize',fit);fit();
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+function ridge(x,k){const u=x/cols;return .52+.16*Math.sin(u*5+k)+.09*Math.sin(u*13+k*2.3)+.05*Math.sin(u*29+k*.7)}
+function frame(now){const t=(now-t0)/1000+(+new URLSearchParams(location.search).get("t")||0);cx.clearRect(0,0,W,H);
+const sx=cols*.74,sy=rows*.26;
+for(let i=0;i<cols;i++){const rb=[ridge(i,0),ridge(i,2.1)*1.08,ridge(i,4.4)*1.18];
+for(let j=0;j<rows;j++){let col=null,a=0;
+for(let k=0;k<3;k++){const top=rb[k]*rows*.9;if(j>=rows-top*(k===0?.5:k===1?.4:.3)&&!col){col=k;}}
+if(col!==null){const depth=col;const rise=Math.min(1,Math.max(0,(t*1.1-(Math.abs(i-cols/2)/cols)*1.6-j/rows*.3)));
+const tw=.55+.45*Math.sin(t*1.4+i*.7+j*1.3);
+a=(.12+.2*(1-depth/3)*tw)*rise;
+let r=242,g=176,b=74;if(depth===1){r=217;g=102;b=59}if(depth===2){r=120;g=110;b=190}
+const dx=i*S+S/2-mx,dy=j*S+S/2-my;const dd=Math.sqrt(dx*dx+dy*dy);if(mx>=0&&dd<160)a+=(1-dd/160)*.6*rise;
+cx.fillStyle=`rgba(${r},${g},${b},${Math.min(a,.95)})`;const p=S-4;cx.fillRect(i*S+2,j*S+2,p,p)}}}
+const d=Math.hypot(1,1);const sun=Math.min(1,t*.8);const cxx=sx*S,cyy=sy*S*(1.1-.1*sun);
+for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){if(a*a+b*b<=9){cx.fillStyle=`rgba(242,176,74,${(.9-.1*(a*a+b*b))*sun*(.8+.2*Math.sin(t*2+a+b))})`;cx.fillRect(cxx+a*S*.8,cyy+b*S*.8,S*.8-3,S*.8-3)}}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(location.search.includes('t=')){document.querySelector('.hero').style.minHeight='800px';document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
+</script>
+</body></html>
