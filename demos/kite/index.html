@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kite Academy — L'école de code des 7–14 ans à Meknès</title>
+<meta name="description" content="Kite Academy, école de code pour les 7–14 ans à Meknès. En huit semaines, chaque enfant construit son propre jeu vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <svg class="ld-kite" viewBox="0 0 80 80" fill="none">
+      <path d="M40 8l24 24-24 40-24-40z" fill="#FFC93C"/>
+      <path d="M40 8v64M16 32h48" stroke="#17182B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M40 72c7 0 3 8 10 8" stroke="#FF5B3A" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="ld-blocks">
+      <span>charger()</span>
+      <span>dessiner()</span>
+      <span>jouer()</span>
+    </div>
+    <div class="ld-brand">kite<em>academy</em></div>
+    <div class="ld-sub">Préparation du terrain de jeu</div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Kite Academy, retour en haut">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#2B46E8"/>
+        <path d="M20 7l9 9-9 17-9-17z" fill="#FFC93C"/>
+        <path d="M20 7v26M11 16h18" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 33c3 2 1 5 4 6" stroke="#FF5B3A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      kite<em>academy</em>
+    </a>
+    <div class="nav-links">
+      <a href="#ecole">L'école</a>
+      <a href="#parcours">Les parcours</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#parents">Parents</a>
+      <a href="#tarifs">Tarifs</a>
+    </div>
+    <a class="nav-cta" href="#essai">Essai gratuit</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 7-7 13-7-13z" fill="#fff"/></svg></span>
+        École de code · 7–14 ans · Meknès
+      </span>
+      <h1>Il ne joue pas aux jeux.<br>Il les <span class="hl">fabrique.</span></h1>
+      <p>À Kite Academy, les enfants apprennent à coder en construisant <b>leur propre jeu vidéo</b>. Huit semaines, une vraie création, zéro cours magistral.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#essai">
+          Réserver un essai gratuit
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#parcours">Voir les parcours</a>
+      </div>
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Groupes de 8 max</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Matériel fourni</li>
+        <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Essai sans engagement</li>
+      </ul>
+    </div>
+
+    <div class="hero-play">
+      <div class="play-sticker" aria-hidden="true">Joue ici !</div>
+      <div class="game-card" id="game" tabindex="0" role="application" aria-label="Mini-jeu : déplace le cerf-volant pour attraper les trois étoiles avec les flèches du clavier ou les boutons">
+        <div class="game-top">
+          <span class="gdot" aria-hidden="true"></span>
+          <span>le mini-jeu de la semaine</span>
+          <span class="game-score">Étoiles <b id="score">0</b>/3</span>
+        </div>
+        <div class="board" id="board">
+          <span class="star" style="left:42.86%;top:0%">
+            <svg viewBox="0 0 24 24" fill="#FFC93C" aria-hidden="true"><path d="M12 1.5l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.3 5.9 20.5 7.1 13.7 2.1 8.8l6.9-1z"/></svg>
+          </span>
+          <span class="star" style="left:0%;top:20%">
+            <svg viewBox="0 0 24 24" fill="#FFC93C" aria-hidden="true"><path d="M12 1.5l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.3 5.9 20.5 7.1 13.7 2.1 8.8l6.9-1z"/></svg>
+          </span>
+          <span class="star" style="left:85.72%;top:60%">
+            <svg viewBox="0 0 24 24" fill="#FFC93C" aria-hidden="true"><path d="M12 1.5l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.3 5.9 20.5 7.1 13.7 2.1 8.8l6.9-1z"/></svg>
+          </span>
+          <span class="token" id="token" style="left:42.86%;top:40%">
+            <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M30 4l17 17-17 33L13 21z" fill="#FF5B3A"/>
+              <path d="M30 4v50M13 21h34" stroke="#17182B" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="25" cy="22" r="2.6" fill="#17182B"/>
+              <circle cx="35" cy="22" r="2.6" fill="#17182B"/>
+              <path d="M25 29c3 3 7 3 10 0" stroke="#17182B" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="win" id="win" aria-live="polite">
+            <h4>Trois étoiles !</h4>
+            <p>Tu viens de déplacer un personnage avec du code. C'est exactement ce qu'on fait en cours.</p>
+            <button type="button" id="resetGame">Rejouer</button>
+          </div>
+        </div>
+        <div class="game-bottom">
+          <div class="dpad" aria-label="Déplacements">
+            <button type="button" data-move="up" aria-label="Haut"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="#17182B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-move="left" aria-label="Gauche"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="#17182B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-move="down" aria-label="Bas"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M6 13l6 6 6-6" stroke="#17182B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-move="right" aria-label="Droite"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#17182B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="code-strip" id="codeLine"><span class="c-kw">quand</span> flèche <span class="c-str">→</span> : héros.<span class="c-fn">avance</span>()</div>
+        </div>
+        <p class="game-hint">Clique sur le jeu puis utilise les flèches du clavier.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Groupes de 8 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Un jeu en 8 semaines <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>7–14 ans <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Meknès · Hamria <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Matériel fourni <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Essai gratuit <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Groupes de 8 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Un jeu en 8 semaines <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>7–14 ans <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Meknès · Hamria <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Matériel fourni <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+      <span>Essai gratuit <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 7-7 13-7-13z" fill="#17182B"/></svg></span>
+    </div>
+  </div>
+</header>
+
+<section class="story" id="ecole">
+  <div class="wrap story-grid">
+    <div class="story-art rv" aria-hidden="true">
+      <svg viewBox="0 0 600 540" fill="none">
+        <rect x="12" y="12" width="576" height="516" rx="34" fill="#F4EAD6" stroke="#17182B" stroke-width="3"/>
+        <circle cx="470" cy="122" r="86" fill="#FFC93C"/>
+        <path d="M12 430c92-46 160-40 235-6s150 30 240-18v110H12z" fill="#4FC7A1"/>
+        <path d="M12 462c110-30 178-8 256 12s168 10 220-16v58H12z" fill="#2E9C7C"/>
+        <g fill="#FFF9EE" stroke="#17182B" stroke-width="2.5">
+          <rect x="84" y="92" width="86" height="30" rx="15"/>
+          <rect x="126" y="126" width="64" height="24" rx="12"/>
+          <rect x="332" y="58" width="60" height="24" rx="12"/>
+        </g>
+        <g stroke="#17182B" stroke-width="3" stroke-linecap="round">
+          <path d="M170 200c26 52 4 86 24 124" stroke-dasharray="7 9"/>
+          <path d="M338 130c-18 58 8 96-6 142" stroke-dasharray="7 9"/>
+        </g>
+        <g transform="translate(172 196) rotate(-9)">
+          <path d="M0-84l58 62-58 98-58-98z" fill="#FF5B3A" stroke="#17182B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M0-84v160M-58-22H58" stroke="#17182B" stroke-width="3.5"/>
+          <circle cx="-18" cy="-26" r="4" fill="#17182B"/>
+          <circle cx="18" cy="-26" r="4" fill="#17182B"/>
+          <path d="M-18-10c11 10 25 10 36 0" stroke="#17182B" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M0 76c18 16 2 36 20 48" stroke="#17182B" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(342 132) rotate(8)">
+          <path d="M0-66l46 48-46 78-46-78z" fill="#2B46E8" stroke="#17182B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M0-66v126M-46-18H46" stroke="#17182B" stroke-width="3.5"/>
+          <circle cx="-14" cy="-18" r="3.4" fill="#FFC93C"/>
+          <circle cx="14" cy="-18" r="3.4" fill="#FFC93C"/>
+          <path d="M-13-5c9 8 19 8 28 0" stroke="#FFF9EE" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0 60c14 13 0 28 16 39" stroke="#17182B" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(474 318) rotate(-4)">
+          <path d="M0-44l32 34-32 54-32-54z" fill="#FFC93C" stroke="#17182B" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M0-44v88M-32-10H32" stroke="#17182B" stroke-width="3.2"/>
+          <circle cx="-10" cy="-10" r="2.8" fill="#17182B"/>
+          <circle cx="10" cy="-10" r="2.8" fill="#17182B"/>
+        </g>
+        <g transform="translate(392 344)">
+          <rect x="0" y="0" width="176" height="122" rx="16" fill="#17182B"/>
+          <rect x="14" y="16" width="34" height="7" rx="3.5" fill="#FF5B3A"/>
+          <rect x="54" y="16" width="52" height="7" rx="3.5" fill="#FFC93C"/>
+          <rect x="14" y="36" width="112" height="7" rx="3.5" fill="#7C86C8"/>
+          <rect x="14" y="52" width="84" height="7" rx="3.5" fill="#9DB6FF"/>
+          <rect x="14" y="68" width="128" height="7" rx="3.5" fill="#4FC7A1"/>
+          <rect x="14" y="84" width="64" height="7" rx="3.5" fill="#FF9D7E"/>
+          <circle cx="150" cy="92" r="10" fill="#FFC93C"/>
+        </g>
+        <g transform="translate(72 330)">
+          <rect x="0" y="0" width="118" height="96" rx="14" fill="#FFF9EE" stroke="#17182B" stroke-width="3"/>
+          <rect x="15" y="16" width="44" height="44" rx="8" fill="#FF5B3A"/>
+          <rect x="65" y="16" width="38" height="20" rx="6" fill="#2B46E8"/>
+          <rect x="65" y="42" width="38" height="18" rx="6" fill="#4FC7A1"/>
+          <rect x="15" y="70" width="88" height="10" rx="5" fill="#FFC93C"/>
+        </g>
+      </svg>
+      <div class="story-badge">Un vrai projet, pas un exercice.</div>
+    </div>
+    <div class="story-copy rv">
+      <span class="kicker">L'école</span>
+      <h2>Le code, c'est un jeu d'enfant. À condition de le prendre au sérieux.</h2>
+      <p>Trop d'enfants passent des heures à consommer des écrans sans jamais comprendre ce qu'il y a derrière. Ici, on inverse la logique : chaque séance part d'une idée, d'un dessin ou d'un défi, et se termine par du code qui fait bouger quelque chose à l'écran.</p>
+      <p>Pas de notes, pas de classement. Des groupes de huit, un coach qui connaît chaque enfant, et un projet qu'on montre fièrement à la maison.</p>
+      <div class="stat-row">
+        <div class="stat"><b data-count="8">8</b><span>enfants max</span></div>
+        <div class="stat"><b data-count="90" data-suffix=" min">90 min</b><span>par séance</span></div>
+        <div class="stat"><b data-count="1">1</b><span>jeu terminé</span></div>
+        <div class="stat"><b data-count="100" data-suffix=" %">100 %</b><span>de pratique</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracks" id="parcours">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker">Les parcours</span>
+      <h2>Trois âges, trois façons de coder.</h2>
+      <p>Chaque parcours dure huit semaines, à raison d'une séance de 90 minutes. On adapte l'outil à l'âge, jamais l'inverse.</p>
+    </div>
+    <div class="track-list">
+      <article class="track rv">
+        <div class="track-age">07–09<small>Les Bâtisseurs</small></div>
+        <div class="track-main">
+          <h3>Déplacer, inventer, raconter.</h3>
+          <p>On commence par faire bouger un personnage, puis on invente une histoire. Les blocs ScratchJr deviennent des phrases, les boucles des ritournelles, et le jeu prend forme sans qu'on s'en rende compte.</p>
+          <ul class="weeks">
+            <li>S1–2 · Déplacer &amp; dessiner</li>
+            <li>S3–4 · Boucles &amp; sons</li>
+            <li>S5–6 · Conditions &amp; score</li>
+            <li>S7–8 · Jeu final &amp; démo</li>
+          </ul>
+        </div>
+        <div class="track-side">
+          <div class="tool-tags"><span>ScratchJr</span><span>Papier</span><span>Crayons</span></div>
+          <div class="track-out"><b>Projet de fin</b>Un jeu de plateforme à trois niveaux, jouable à la maison.</div>
+          <a class="track-link" href="#essai">Voir ce parcours <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="track rv">
+        <div class="track-age">10–11<small>Les Explorateurs</small></div>
+        <div class="track-main">
+          <h3>Variables, collisions, niveaux.</h3>
+          <p>Le jeu devient un vrai jeu d'arcade : on gère des vies, des obstacles, un score. On dessine aussi ses personnages en pixel art pour leur donner une identité.</p>
+          <ul class="weeks">
+            <li>S1–2 · Variables &amp; physique</li>
+            <li>S3–4 · Niveaux &amp; collisions</li>
+            <li>S5–6 · Pixel art &amp; son</li>
+            <li>S7–8 · Équilibrage &amp; démo</li>
+          </ul>
+        </div>
+        <div class="track-side">
+          <div class="tool-tags"><span>Scratch</span><span>Piskel</span><span>Audacity</span></div>
+          <div class="track-out"><b>Projet de fin</b>Un jeu d'arcade complet, jouable sur navigateur.</div>
+          <a class="track-link" href="#essai">Voir ce parcours <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="track rv">
+        <div class="track-age">12–14<small>Les Créateurs</small></div>
+        <div class="track-main">
+          <h3>Du vrai code, de vrais réflexes.</h3>
+          <p>Passage à Python et JavaScript. On apprend à lire une erreur, à chercher une solution, à travailler en binôme — les compétences qui servent bien au-delà du jeu vidéo.</p>
+          <ul class="weeks">
+            <li>S1–2 · Python &amp; logique</li>
+            <li>S3–4 · JavaScript &amp; canvas</li>
+            <li>S5–6 · Projet en binôme</li>
+            <li>S7–8 · Debug &amp; publication</li>
+          </ul>
+        </div>
+        <div class="track-side">
+          <div class="tool-tags"><span>Python</span><span>JavaScript</span><span>VS Code</span></div>
+          <div class="track-out"><b>Projet de fin</b>Un jeu web et un mini-portfolio pour montrer son travail.</div>
+          <a class="track-link" href="#essai">Voir ce parcours <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="horaires">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker">Le rythme</span>
+      <h2>Une séance par semaine, sans surcharger la semaine.</h2>
+      <p>Sessions d'octobre à juin. Les groupes sont constitués par âge et par niveau. Quelques places restent ouvertes sur les créneaux du samedi.</p>
+    </div>
+    <div class="sched rv">
+      <div class="sched-head">
+        <span>Jour</span><span>Matin · 10h–13h</span><span>Après-midi · 14h–16h</span><span>Soir · 17h–18h30</span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Lundi</span>
+        <span class="cell"></span>
+        <span class="cell"></span>
+        <span class="cell"><span class="chip c-coral"><b>17h</b> Bâtisseurs 7–9</span></span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Mardi</span>
+        <span class="cell"></span>
+        <span class="cell"></span>
+        <span class="cell"><span class="chip c-cobalt"><b>17h</b> Explorateurs 10–11</span></span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Mercredi</span>
+        <span class="cell"><span class="chip c-coral"><b>10h</b> Bâtisseurs 7–9</span></span>
+        <span class="cell"><span class="chip c-mint"><b>14h</b> Créateurs 12–14</span></span>
+        <span class="cell"></span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Jeudi</span>
+        <span class="cell"></span>
+        <span class="cell"></span>
+        <span class="cell"><span class="chip c-cobalt"><b>17h</b> Explorateurs 10–11</span></span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Vendredi</span>
+        <span class="cell"></span>
+        <span class="cell"></span>
+        <span class="cell"><span class="chip c-mint"><b>17h</b> Créateurs 12–14</span></span>
+      </div>
+      <div class="sched-row">
+        <span class="day"><i></i>Samedi</span>
+        <span class="cell"><span class="chip c-coral"><b>10h</b> Bâtisseurs 7–9</span><span class="chip c-cobalt"><b>11h30</b> Explorateurs</span></span>
+        <span class="cell"><span class="chip c-mint"><b>14h</b> Créateurs 12–14</span></span>
+        <span class="cell"></span>
+      </div>
+    </div>
+    <p class="sched-note">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="2"/></svg>
+      Les séances ont lieu dans notre local au centre de Meknès, pas dans une école. L'adresse exacte est envoyée après l'inscription à l'essai.
+    </p>
+  </div>
+</section>
+
+<section class="projects" id="projets">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker">Les projets</span>
+      <h2>Ce qu'ils ramènent à la maison.</h2>
+      <p>Quelques exemples de jeux construits en fin de parcours. Chaque enfant repart avec le lien de son projet et le code pour continuer à la maison.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj rv">
+        <div class="proj-visual">
+          <span class="proj-tag">7–9 ans</span>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Aperçu du jeu Pixel Jump">
+            <rect width="320" height="200" fill="#1B2FB5"/>
+            <circle cx="262" cy="46" r="26" fill="#FFC93C"/>
+            <g fill="#FFF9EE" opacity=".7">
+              <rect x="42" y="32" width="4" height="4"/><rect x="70" y="54" width="4" height="4"/>
+              <rect x="120" y="28" width="4" height="4"/><rect x="196" y="60" width="4" height="4"/>
+              <rect x="240" y="98" width="4" height="4"/><rect x="30" y="98" width="4" height="4"/>
+            </g>
+            <rect y="154" width="320" height="46" fill="#4FC7A1"/>
+            <g fill="#17182B"><rect y="154" width="88" height="9"/><rect x="112" y="154" width="62" height="9"/><rect x="216" y="154" width="104" height="9"/></g>
+            <g fill="#FFC93C">
+              <path d="M210 96l4.5 9.5 10.5 1.5-7.5 7.3 1.8 10.2-9.3-4.9-9.3 4.9 1.8-10.2-7.5-7.3 10.5-1.5z"/>
+              <path d="M142 62l3.4 7.2 8 .9-5.7 5.6 1.4 7.8-7.1-3.7-7.1 3.7 1.4-7.8-5.7-5.6 8-.9z"/>
+            </g>
+            <g transform="translate(116 108)">
+              <rect width="38" height="38" rx="9" fill="#FF5B3A"/>
+              <rect x="9" y="12" width="6" height="6" rx="1" fill="#17182B"/>
+              <rect x="23" y="12" width="6" height="6" rx="1" fill="#17182B"/>
+              <path d="M11 27c5 4 11 4 16 0" stroke="#17182B" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-info">
+          <h3>Pixel Jump</h3>
+          <p>Un petit platformer où l'on saute de plateforme en plateforme pour attraper des étoiles. Le tout premier jeu qu'on termine.</p>
+          <div class="proj-meta"><span><span class="dot"></span>ScratchJr</span><span>3 niveaux</span></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="proj-visual">
+          <span class="proj-tag">10–11 ans</span>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Aperçu du jeu Astro Quiz">
+            <rect width="320" height="200" fill="#17182B"/>
+            <g fill="#FFC93C"><circle cx="38" cy="36" r="2"/><circle cx="96" cy="22" r="1.6"/><circle cx="146" cy="44" r="2"/><circle cx="290" cy="150" r="1.8"/><circle cx="44" cy="150" r="1.8"/></g>
+            <circle cx="262" cy="58" r="38" fill="#FF5B3A"/>
+            <ellipse cx="262" cy="58" rx="60" ry="16" fill="none" stroke="#FFC93C" stroke-width="6" transform="rotate(-18 262 58)"/>
+            <g transform="translate(36 48)">
+              <rect width="176" height="118" rx="16" fill="#FFF9EE" stroke="#17182B" stroke-width="3"/>
+              <rect x="18" y="18" width="104" height="9" rx="4.5" fill="#17182B"/>
+              <rect x="18" y="34" width="70" height="7" rx="3.5" fill="#9C9AAA"/>
+              <g font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11">
+                <rect x="18" y="54" width="140" height="18" rx="9" fill="#2B46E8"/>
+                <text x="28" y="67" fill="#fff">A · La Lune</text>
+                <rect x="18" y="78" width="140" height="18" rx="9" fill="#E7EBFF"/>
+                <text x="28" y="91" fill="#1B2FB5">B · Mars</text>
+                <rect x="18" y="102" width="86" height="18" rx="9" fill="#E7EBFF"/>
+                <text x="28" y="115" fill="#1B2FB5">C · Venus</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-info">
+          <h3>Astro Quiz</h3>
+          <p>Un quiz spatial avec score, vies et écran de fin. On y travaille les variables et les conditions, sans jamais sortir du jeu.</p>
+          <div class="proj-meta"><span><span class="dot"></span>Scratch</span><span>20 questions</span></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="proj-visual">
+          <span class="proj-tag">10–11 ans</span>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Aperçu du jeu Snake Néon">
+            <rect width="320" height="200" fill="#0E2A24"/>
+            <g stroke="#1E4A3F" stroke-width="1">
+              <path d="M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/>
+              <path d="M0 40h320M0 80h320M0 120h320M0 160h320"/>
+            </g>
+            <g fill="#4FC7A1">
+              <rect x="80" y="80" width="34" height="34" rx="9"/>
+              <rect x="114" y="80" width="34" height="34" rx="9"/>
+              <rect x="148" y="80" width="34" height="34" rx="9"/>
+              <rect x="182" y="80" width="34" height="34" rx="9"/>
+              <rect x="182" y="114" width="34" height="34" rx="9"/>
+              <rect x="216" y="114" width="34" height="34" rx="9"/>
+            </g>
+            <g fill="#17182B">
+              <circle cx="94" cy="92" r="3.4"/><circle cx="112" cy="92" r="3.4"/>
+            </g>
+            <g transform="translate(246 48)">
+              <circle cx="0" cy="0" r="15" fill="#FF5B3A"/>
+              <path d="M-4-18c2-8 8-8 10-2" stroke="#4FC7A1" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <text x="18" y="184" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#FFC93C" letter-spacing="2">SCORE 08</text>
+          </svg>
+        </div>
+        <div class="proj-info">
+          <h3>Snake Néon</h3>
+          <p>Le classique du serpent revisité avec un habillage néon. Un exercice parfait pour comprendre les tableaux et les collisions.</p>
+          <div class="proj-meta"><span><span class="dot"></span>Scratch</span><span>Arcade</span></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="proj-visual">
+          <span class="proj-tag">12–14 ans</span>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Aperçu de l'atelier Dessin">
+            <rect width="320" height="200" fill="#FFF9EE"/>
+            <rect x="22" y="26" width="196" height="148" rx="14" fill="#fff" stroke="#17182B" stroke-width="3"/>
+            <g stroke="#E6D8C1" stroke-width="1.5">
+              <path d="M22 74h196M22 122h196M86 26v148M152 26v148"/>
+            </g>
+            <path d="M52 138c30-58 54-70 78-38s40 22 62-18" stroke="#FF5B3A" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M52 118c26-26 50-28 74-4" stroke="#2B46E8" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <circle cx="176" cy="72" r="16" fill="#FFC93C" stroke="#17182B" stroke-width="2.5"/>
+            <g transform="translate(238 46)">
+              <rect width="58" height="128" rx="12" fill="#17182B"/>
+              <circle cx="18" cy="22" r="7" fill="#FF5B3A"/>
+              <circle cx="40" cy="22" r="7" fill="#FFC93C"/>
+              <circle cx="18" cy="46" r="7" fill="#2B46E8"/>
+              <circle cx="40" cy="46" r="7" fill="#4FC7A1"/>
+              <rect x="14" y="74" width="30" height="8" rx="4" fill="#FFF9EE"/>
+              <rect x="14" y="90" width="30" height="8" rx="4" fill="#7C86C8"/>
+              <rect x="14" y="106" width="18" height="8" rx="4" fill="#7C86C8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-info">
+          <h3>Atelier Dessin</h3>
+          <p>Une petite application pour dessiner, changer de couleur et effacer. Premiers pas en JavaScript avec un vrai canvas.</p>
+          <div class="proj-meta"><span><span class="dot"></span>JavaScript</span><span>Canvas</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="parents" id="parents">
+  <div class="wrap parents-grid">
+    <div class="parents-copy rv">
+      <span class="kicker">Pour les parents</span>
+      <h2>Vous savez toujours ce qui se passe.</h2>
+      <p>Un message après chaque séance, un carnet de bord en ligne et un coach joignable. La transparence fait partie du programme, pas de l'option.</p>
+      <ul class="checks">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Groupes de 8 enfants maximum, encadrés par un coach formé.</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Local au centre de Meknès, calme et facile d'accès.</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Compte rendu écrit après chaque séance, sur WhatsApp.</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Bilan de progression toutes les deux semaines.</li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aucune donnée personnelle demandée à l'enfant.</li>
+      </ul>
+    </div>
+    <div class="report rv" aria-label="Exemple de carnet de bord">
+      <div class="report-head">
+        <span class="report-ava">K</span>
+        <div><b>Carnet de bord</b><span>Groupe Bâtisseurs · semaine 5/8</span></div>
+        <span class="report-live">À jour</span>
+      </div>
+      <div class="report-stats">
+        <div><b>5/8</b><span>séances</span></div>
+        <div><b>12</b><span>badges</span></div>
+        <div><b>3</b><span>projets</span></div>
+      </div>
+      <div class="bars">
+        <div>
+          <div class="bar-label"><span>Logique &amp; boucles</span><b>82 %</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--cobalt)"></div></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>Créativité</span><b>74 %</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--coral)"></div></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>Autonomie</span><b>68 %</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--mint)"></div></div>
+        </div>
+      </div>
+      <div class="report-note"><b>Cette semaine</b>Boucles et conditions : le petit jeu avance bien. Prochaine étape, ajouter un score et un écran de fin.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="tarifs">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker">Tarifs</span>
+      <h2>Des prix clairs, en dirhams.</h2>
+      <p>Aucun frais caché : le matériel, le suivi parent et la démo finale sont inclus dans chaque parcours.</p>
+    </div>
+    <div class="prices">
+      <div class="price-card rv">
+        <span class="price-name">Découverte</span>
+        <div class="price">0 <small>MAD</small></div>
+        <p class="price-desc">Une séance complète de 90 minutes pour tester avant de s'engager.</p>
+        <ul class="price-list">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 séance de 90 min</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Matériel fourni sur place</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Debrief avec le coach</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sans engagement</li>
+        </ul>
+        <a class="btn btn-ghost" href="#essai">Réserver l'essai</a>
+      </div>
+      <div class="price-card featured rv">
+        <span class="price-tag">Le plus choisi</span>
+        <span class="price-name">Parcours 8 semaines</span>
+        <div class="price">1 490 <small>MAD</small></div>
+        <p class="price-desc">Le cœur du programme : huit séances, un projet, une démo finale.</p>
+        <ul class="price-list">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>8 séances de 90 min</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Groupe de 8 enfants max</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Suivi parents sur WhatsApp</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Jeu publié en ligne</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Certificat et badge physique</li>
+        </ul>
+        <a class="btn btn-sun" href="#essai">Réserver une place</a>
+      </div>
+      <div class="price-card rv">
+        <span class="price-name">Atelier anniversaire</span>
+        <div class="price">990 <small>MAD</small></div>
+        <p class="price-desc">Deux heures de code et de jeu pour huit enfants, au local.</p>
+        <ul class="price-list">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Atelier de 2 h</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Jusqu'à 8 enfants</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Chaque enfant repart avec son jeu</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Goûter non inclus</li>
+        </ul>
+        <a class="btn btn-ghost" href="#essai">Nous écrire</a>
+      </div>
+    </div>
+    <p class="pnote rv"><b>Frères et sœurs : −20 %</b> sur la deuxième inscription. Paiement en deux fois possible. Trois groupes ouverts par session.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="shead center rv">
+      <span class="kicker">Questions</span>
+      <h2>Les parents demandent.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="fq rv" open>
+        <summary>Mon enfant n'a jamais utilisé d'ordinateur. C'est un problème ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>Non. On commence par des blocs visuels, comme des LEGO, et la première séance sert justement à prendre ses repères. Beaucoup d'enfants arrivent sans aucune expérience et repartent avec un jeu qui marche.</p>
+      </details>
+      <details class="fq rv">
+        <summary>Faut-il apporter un ordinateur ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>Non, tout le matériel est fourni sur place : ordinateurs, tablettes pour les plus jeunes, et même le papier pour dessiner les idées. Votre enfant peut venir avec son propre appareil s'il préfère.</p>
+      </details>
+      <details class="fq rv">
+        <summary>Combien de temps d'écran par séance ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>90 minutes, mais une bonne partie se passe à dessiner, discuter et réfléchir hors écran. L'écran est un outil pour construire, pas une fin en soi.</p>
+      </details>
+      <details class="fq rv">
+        <summary>Et si mon enfant est timide ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>Les groupes de huit et les binômes réguliers aident beaucoup. Les coachs sont formés à faire parler les plus discrets, doucement, jamais en les forçant à s'exposer.</p>
+      </details>
+      <details class="fq rv">
+        <summary>Puis-je assister à une séance ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>Oui, la séance d'essai est ouverte aux parents. Vous pouvez observer, poser vos questions au coach et voir comment votre enfant se sent dans le groupe.</p>
+      </details>
+      <details class="fq rv">
+        <summary>Que se passe-t-il si on rate une séance ?<span class="pm"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17182B" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+        <p>Une séance peut être rattrapée sur un autre créneau du même niveau, dans la limite des places disponibles. Prévenez simplement le coach à l'avance.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="essai">
+  <div class="wrap">
+    <div class="booking-panel rv">
+      <div class="booking-grid">
+        <div class="booking-copy">
+          <span class="kicker">Essai gratuit</span>
+          <h2>Venez coder un après-midi.</h2>
+          <p>Remplissez ce formulaire et nous vous proposons un créneau adapté. Aucun paiement, aucun engagement.</p>
+          <ul class="booking-list">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>90 minutes, en vrai, avec un coach</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Matériel fourni, aucune préparation</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Réponse sous 48 h ouvrées</li>
+          </ul>
+        </div>
+        <div class="form-card">
+          <form id="trialForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="parentName">Votre prénom</label>
+                <input id="parentName" name="parentName" type="text" placeholder="Ex. Salma" required>
+              </div>
+              <div class="field">
+                <label for="childName">Prénom de l'enfant</label>
+                <input id="childName" name="childName" type="text" placeholder="Ex. Adam" required>
+              </div>
+              <div class="field">
+                <label for="childAge">Âge de l'enfant</label>
+                <select id="childAge" name="childAge" required>
+                  <option value="" disabled selected>Choisir</option>
+                  <option>7 ans</option><option>8 ans</option><option>9 ans</option>
+                  <option>10 ans</option><option>11 ans</option><option>12 ans</option>
+                  <option>13 ans</option><option>14 ans</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="slot">Créneau préféré</label>
+                <select id="slot" name="slot">
+                  <option>Mercredi matin</option>
+                  <option>Mercredi après-midi</option>
+                  <option>Samedi matin</option>
+                  <option>En soirée en semaine</option>
+                  <option>Peu importe</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="vous@exemple.com" required>
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone (optionnel)</label>
+                <input id="phone" name="phone" type="tel" placeholder="06 00 00 00 00">
+              </div>
+              <div class="field full">
+                <label for="message">Un mot sur votre enfant</label>
+                <textarea id="message" name="message" placeholder="Ses centres d'intérêt, son expérience avec l'ordinateur..."></textarea>
+              </div>
+              <label class="consent" for="consent">
+                <input id="consent" type="checkbox" required>
+                <span>J'accepte d'être recontacté au sujet de cette séance d'essai. Données de démonstration, rien n'est envoyé.</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Demander mon essai gratuit
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="form-note">Réponse sous 48 h ouvrées. Aucun paiement demandé.</p>
+          </form>
+          <div class="form-success" id="formSuccess" aria-live="polite">
+            <div class="ok"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Demande notée.</h3>
+            <p>Ceci est une démonstration : aucune donnée n'a été envoyée. Sur un vrai site, vous recevriez une confirmation par email.</p>
+            <button type="button" id="resetForm">Renvoyer une demande</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="foot-kite" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M60 8l36 36-36 60-36-60z" fill="#FFC93C"/>
+    <path d="M60 8v96M24 44h72" stroke="#FBF4E6" stroke-width="4"/>
+  </svg>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#FFC93C"/>
+            <path d="M20 7l9 9-9 17-9-17z" fill="#17182B"/>
+            <path d="M20 7v26M11 16h18" stroke="#FBF4E6" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          kite<em>academy</em>
+        </a>
+        <p>Une école de code pour les 7–14 ans à Meknès. On apprend en construisant des jeux, pas en regardant des tutoriels.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explorer</h4>
+        <ul>
+          <li><a href="#ecole">L'école</a></li>
+          <li><a href="#parcours">Les parcours</a></li>
+          <li><a href="#horaires">Les horaires</a></li>
+          <li><a href="#projets">Les projets</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Le local</h4>
+        <address>
+          Rue des Écoles, Hamria<br>
+          Meknès, Maroc<br><br>
+          Mer. &amp; sam. : 9h–18h<br>
+          Lun.–ven. : 16h–19h
+        </address>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#essai">Réserver un essai</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li>bonjour@kiteacademy.ma</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KITE ACADEMY — MEKNÈS</span>
+      <span>Projet de démonstration · Atlas Pixel</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

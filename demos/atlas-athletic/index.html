@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Athletic — Club de force & de combat, Meknès</title>
+<meta name="description" content="Atlas Athletic, club de force et de combat à Meknès. Musculation, conditioning, boxe, cours femmes et enfants. Essai gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-mark">ATLAS <span>ATHLETIC</span></div>
+  <div class="ld-barbell"><span class="ld-plate"></span><div class="ld-bar"><i></i></div><span class="ld-plate"></span></div>
+  <div class="ld-foot"><span>Chargement</span><span class="ld-count" id="ldCount">0</span></div>
+</div>
+
+<nav id="nav">
+  <a class="logo" href="#top" aria-label="Atlas Athletic, accueil">
+    <span class="mark" aria-hidden="true"></span>
+    <span>ATLAS<div><small>ATHLETIC · MEKNÈS</small></div></span>
+  </a>
+  <div class="nlinks">
+    <a href="#club">Le club</a>
+    <a href="#programs">Programmes</a>
+    <a href="#schedule">Planning</a>
+    <a href="#coaches">Coachs</a>
+    <a href="#pricing">Tarifs</a>
+  </div>
+  <a class="ncta" href="#trial">Essai gratuit
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="slashfield" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-rot">Force · Combat · Conditioning — Meknès</div>
+
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-tag"><span class="pulse"></span>Club de force &amp; de combat — <b>depuis 2019</b></div>
+      <div class="hero-loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Meknès · Maroc
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-type" id="heroType">
+        <h1>
+          <span class="row"><span class="out">FORGE</span></span>
+          <span class="row"><span class="solid">TON <em>CORPS</em></span></span>
+          <span class="row"><span class="solid">TON <em>MENTAL</em></span></span>
+        </h1>
+        <div class="slash-deco" aria-hidden="true">///</div>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-lead">Un club de <b>force, de combat et de conditioning</b> au cœur de Meknès. Du fer libre, des cours encadrés, une communauté qui pousse. <span class="u">Ici, on ne triche pas avec l'effort.</span></p>
+      <div class="hero-right">
+        <div class="hero-facts">
+          <div><b>5</b><span>Disciplines</span></div>
+          <div><b>6h—23h</b><span>Ouvert 7j/7</span></div>
+          <div><b>12</b><span>Places max / cours</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#trial">Essai gratuit 7 jours
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn ghost" href="#programs">Découvrir les programmes</a>
+        </div>
+        <div class="hero-scroll"><span class="ln"></span>Scroll pour entrer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq" id="mq">
+      <span>Musculation <i class="dslash"></i> <em>CrossTraining</em> <i class="dslash"></i> Boxe <i class="dslash"></i> Cours femmes <i class="dslash"></i> Enfants <i class="dslash"></i> Mobilité <i class="dslash"></i> Open Gym <i class="dslash"></i></span>
+      <span>Musculation <i class="dslash"></i> <em>CrossTraining</em> <i class="dslash"></i> Boxe <i class="dslash"></i> Cours femmes <i class="dslash"></i> Enfants <i class="dslash"></i> Mobilité <i class="dslash"></i> Open Gym <i class="dslash"></i></span>
+    </div>
+  </div>
+</header>
+
+<section class="pad manifesto" id="club">
+  <div class="wrap">
+    <div class="mani-grid">
+      <div class="mani-big rv">
+        <span><b>PAS UNE <span class="volt">SALLE.</span></b></span>
+        <span><b class="stroke">UN CLUB.</b></span>
+        <span><b>UNE MEUTE.</b></span>
+      </div>
+      <div class="mani-copy rv d1">
+        <p>Atlas Athletic est né d'une idée simple : à Meknès, on mérite mieux qu'un alignement de machines et une musique trop forte. On mérite un endroit où l'on apprend à <b>soulever lourd, frapper juste et respirer proprement</b>.</p>
+        <p>Ici, chaque séance est encadrée. Chaque nouveau est accueilli, corrigé, suivi. On ne te vend pas un abonnement puis on t'oublie : on t'apprend à t'entraîner pour de vrai, avec une technique qui protège ton corps et des charges qui montent <b>semaine après semaine</b>.</p>
+        <p>Pas de miroirs pour la frime, pas de promesses de transformation en 15 jours. Du travail, de la constance, et un groupe qui te rappelle pourquoi tu es venu.</p>
+        <div class="sig">— L'équipe Atlas</div>
+      </div>
+    </div>
+    <div class="mani-nums rv d2">
+      <div class="n"><b>1 200 m²</b><span>Espace d'entraînement</span><p>Fer libre, plateformes, ring, zone cours et espace récupération.</p></div>
+      <div class="n"><b>7j/7</b><span>Accès au club</span><p>De 6 h à 23 h en semaine, horaires réduits le week-end.</p></div>
+      <div class="n"><b>12 max</b><span>Par cours collectif</span><p>Pour que le coach puisse réellement te voir et te corriger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="programs">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>Les programmes</div>
+        <h2>Choisis ton <em>terrain.</em></h2>
+      </div>
+      <p class="r">Cinq disciplines, un seul standard : <b>l'intensité maîtrisée</b>. Chaque cours est limité en places et adapté à ton niveau réel, pas à celui que tu affiches sur les réseaux.</p>
+    </div>
+
+    <div class="progs">
+      <article class="prog rv">
+        <span class="pnum">01</span>
+        <div class="pico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 24h32M8 18v12M14 15v18M34 15v18M40 18v12"/><circle cx="8" cy="24" r="3" fill="currentColor" stroke="none"/><circle cx="40" cy="24" r="3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Musculation &amp; force</h3>
+        <p>Squat, développé, soulevé de terre, tirages. On construit une base solide avec un <b>plan de progression écrit</b>, des charges calculées et un suivi technique à chaque passage. Idéal si tu veux enfin progresser sans te blesser.</p>
+        <div class="pmeta"><span class="hot">Débutant → avancé</span><span>Coaching inclus</span><span>60–75 min</span></div>
+      </article>
+
+      <article class="prog rv d1">
+        <span class="pnum">02</span>
+        <div class="pico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M24 6v12M24 30v12M10 24h12M26 24h12"/><circle cx="24" cy="24" r="10"/><path d="M18 24h12M24 18v12" stroke-width="1.4"/></svg>
+        </div>
+        <h3>CrossTraining</h3>
+        <p>Circuits métaboliques, haltéro, rameur, assault bike. Des séances courtes et denses qui travaillent le moteur autant que les muscles. <b>Chaque mouvement est scalable</b> : la version débutant existe toujours.</p>
+        <div class="pmeta"><span>Tous niveaux</span><span>45–55 min</span><span>Fort intensité</span></div>
+      </article>
+
+      <article class="prog rv d2">
+        <span class="pnum">03</span>
+        <div class="pico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 10l10 6 10-6M14 10v10l10 6 10-6V10"/><path d="M24 26v12M18 38h12"/><circle cx="24" cy="20" r="2.4" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Boxe anglaise</h3>
+        <p>Garde, déplacements, frappes, esquives. Un travail technique progressif, sans contact dur pour les débutants. Le <b>sparring reste optionnel</b> et encadré, avec protections fournies à l'initiation.</p>
+        <div class="pmeta"><span>Tous niveaux</span><span>75 min</span><span>Sparring optionnel</span></div>
+      </article>
+
+      <article class="prog wide rv">
+        <span class="pnum">04</span>
+        <div class="pico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="24" cy="13" r="5"/><path d="M24 18v13M24 31l-6 11M24 31l6 11M13 22l11 3 11-3"/></svg>
+        </div>
+        <h3>Cours femmes</h3>
+        <p>Un créneau fermé, dans une salle dédiée, avec une coach qui connaît les besoins spécifiques de l'entraînement féminin : renforcement, posture, cycle, reprise après grossesse. Même exigence, <b>un cadre plus intime</b>. Les débutantes sont les bienvenues, vraiment.</p>
+        <div class="pmeta"><span class="hot">Créneau dédié</span><span>12 places</span><span>Lun · Mer · Sam</span><span>60 min</span></div>
+      </article>
+
+      <article class="prog wide rv d1">
+        <span class="pnum">05</span>
+        <div class="pico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 40c0-7 4.5-12 10-12s10 5 10 12M22 40c0-7 4.5-12 10-12s10 5 10 12"/></svg>
+        </div>
+        <h3>Atlas Kids</h3>
+        <p>Pour les 7–13 ans : motricité, coordination, jeux de force et initiation à la boxe éducative. On apprend à bouger, à respecter l'autre et à gérer son énergie — <b>sans compétition imposée</b>. Les parents peuvent assister à la première séance.</p>
+        <div class="pmeta"><span>7–13 ans</span><span>Mer · Sam</span><span>45 min</span><span>Encadré</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad sched" id="schedule">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>Le planning</div>
+        <h2>La semaine, <em>en clair.</em></h2>
+      </div>
+      <p class="r">Filtre par discipline pour trouver ton créneau. Les places sont réservées via l'app ou à l'accueil. <b>Après 18 h, ça part vite.</b></p>
+    </div>
+
+    <div class="filters rv" id="filters" role="group" aria-label="Filtrer le planning par discipline">
+      <button class="filter on" data-f="all">Tout</button>
+      <button class="filter" data-f="force">Force</button>
+      <button class="filter" data-f="cross">CrossTraining</button>
+      <button class="filter" data-f="boxe">Boxe</button>
+      <button class="filter" data-f="femmes">Femmes</button>
+      <button class="filter" data-f="kids">Enfants</button>
+    </div>
+
+    <div class="week rv d1" id="week">
+      <div class="day">
+        <h4>Lundi <span>Jour 01</span></h4>
+        <div class="slot" data-p="force"><span class="t">06:30</span><b>Force — Bas du corps</b><small>Squat &amp; accessoires</small></div>
+        <div class="slot" data-p="femmes"><span class="t">10:00</span><b>Femmes — Full body</b><small>Salle dédiée · 12 places</small></div>
+        <div class="slot" data-p="boxe"><span class="t">18:00</span><b>Boxe — Technique</b><small>Tous niveaux</small></div>
+        <div class="slot" data-p="force"><span class="t">19:30</span><b>Force — Haut du corps</b><small>Développé &amp; tirages</small></div>
+      </div>
+      <div class="day">
+        <h4>Mardi <span>Jour 02</span></h4>
+        <div class="slot" data-p="cross"><span class="t">06:30</span><b>CrossTraining</b><small>Circuit métabolique</small></div>
+        <div class="slot" data-p="boxe"><span class="t">12:30</span><b>Boxe — Midday</b><small>Pause déjeuner · 45 min</small></div>
+        <div class="slot" data-p="cross"><span class="t">18:00</span><b>CrossTraining</b><small>Haltéro &amp; rameur</small></div>
+        <div class="slot" data-p="force"><span class="t">20:00</span><b>Force — Open</b><small>Programme libre encadré</small></div>
+      </div>
+      <div class="day">
+        <h4>Mercredi <span>Jour 03</span></h4>
+        <div class="slot" data-p="force"><span class="t">06:30</span><b>Force — Full body</b><small>Débutants bienvenus</small></div>
+        <div class="slot" data-p="femmes"><span class="t">10:00</span><b>Femmes — Force</b><small>Salle dédiée · 12 places</small></div>
+        <div class="slot" data-p="kids"><span class="t">17:00</span><b>Atlas Kids</b><small>7–13 ans · 45 min</small></div>
+        <div class="slot" data-p="boxe"><span class="t">18:30</span><b>Boxe — Sparring</b><small>Optionnel · protections</small></div>
+        <div class="slot" data-p="cross"><span class="t">20:00</span><b>CrossTraining</b><small>Endurance de force</small></div>
+      </div>
+      <div class="day">
+        <h4>Jeudi <span>Jour 04</span></h4>
+        <div class="slot" data-p="cross"><span class="t">06:30</span><b>CrossTraining</b><small>Rameur &amp; gainage</small></div>
+        <div class="slot" data-p="force"><span class="t">12:30</span><b>Force — Express</b><small>45 min · pause déj.</small></div>
+        <div class="slot" data-p="boxe"><span class="t">18:00</span><b>Boxe — Technique</b><small>Tous niveaux</small></div>
+        <div class="slot" data-p="force"><span class="t">19:30</span><b>Force — Bas du corps</b><small>Squat &amp; chaîne postérieure</small></div>
+      </div>
+      <div class="day">
+        <h4>Vendredi <span>Jour 05</span></h4>
+        <div class="slot" data-p="force"><span class="t">06:30</span><b>Force — Haut du corps</b><small>Développé &amp; tirages</small></div>
+        <div class="slot" data-p="femmes"><span class="t">10:00</span><b>Femmes — Mobilité</b><small>Souplesse &amp; posture</small></div>
+        <div class="slot" data-p="cross"><span class="t">18:00</span><b>CrossTraining</b><small>Team workout</small></div>
+        <div class="slot" data-p="boxe"><span class="t">19:30</span><b>Boxe — Open</b><small>Sac &amp; pattes d'ours</small></div>
+      </div>
+      <div class="day">
+        <h4>Samedi <span>Jour 06</span></h4>
+        <div class="slot" data-p="femmes"><span class="t">09:30</span><b>Femmes — Full body</b><small>Salle dédiée · 12 places</small></div>
+        <div class="slot" data-p="kids"><span class="t">11:00</span><b>Atlas Kids</b><small>7–13 ans · 45 min</small></div>
+        <div class="slot" data-p="boxe"><span class="t">12:30</span><b>Boxe — Sparring</b><small>Optionnel · encadré</small></div>
+        <div class="slot" data-p="force"><span class="t">16:00</span><b>Force — Open gym</b><small>Accès libre encadré</small></div>
+      </div>
+    </div>
+
+    <div class="sched-note rv d2">
+      <span><i class="k"></i>Dimanche : open gym 9 h – 14 h</span>
+      <span><i class="k"></i>Annulation gratuite jusqu'à 2 h avant</span>
+      <span><i class="k"></i>Première séance d'essai offerte</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="coaches">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>L'équipe</div>
+        <h2>Ceux qui <em>poussent.</em></h2>
+      </div>
+      <p class="r">Des coachs exigeants mais jamais arrogants avec les débutants. Leur rôle n'est pas de frimer, c'est de <b>te rendre autonome</b>.</p>
+    </div>
+    <div class="coaches">
+      <article class="coach rv">
+        <div class="cimg">
+          <span class="tag">Force</span>
+          <svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <rect width="200" height="220" fill="#10130c"/>
+            <g stroke="#d4ff3d" stroke-width="1" opacity=".18"><path d="M0 55h200M0 110h200M0 165h200M50 0v220M100 0v220M150 0v220"/></g>
+            <circle cx="100" cy="86" r="30" fill="#191d14" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M100 118c-30 0-52 20-56 52v50h112v-50c-4-32-26-52-56-52z" fill="#1b2015" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M66 182l34-24 34 24" stroke="#d4ff3d" stroke-width="2" opacity=".55"/>
+            <path d="M42 220c0-30 4-60 6-80M158 220c0-30-4-60-6-80" stroke="#d4ff3d" stroke-width="1" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="cinfo"><b>Hamza</b><span>Force &amp; musculation</span><p>Technique avant charge. Il te fera décharger la barre avant de te laisser tricher.</p></div>
+      </article>
+      <article class="coach rv d1">
+        <div class="cimg">
+          <span class="tag">Combat</span>
+          <svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <rect width="200" height="220" fill="#10130c"/>
+            <g stroke="#d4ff3d" stroke-width="1" opacity=".18"><path d="M0 55h200M0 110h200M0 165h200M50 0v220M100 0v220M150 0v220"/></g>
+            <circle cx="100" cy="86" r="30" fill="#191d14" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M100 118c-30 0-52 20-56 52v50h112v-50c-4-32-26-52-56-52z" fill="#1b2015" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M70 150c0 20 14 34 30 34s30-14 30-34" stroke="#d4ff3d" stroke-width="1.4" opacity=".4"/>
+            <circle cx="128" cy="140" r="10" stroke="#d4ff3d" stroke-width="1.6" opacity=".7"/>
+            <circle cx="72" cy="140" r="10" stroke="#d4ff3d" stroke-width="1.6" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="cinfo"><b>Lina</b><span>Boxe anglaise</span><p>Précision, déplacements, patience. Elle corrige les mains qui tombent, sans crier.</p></div>
+      </article>
+      <article class="coach rv d2">
+        <div class="cimg">
+          <span class="tag">Cross</span>
+          <svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <rect width="200" height="220" fill="#10130c"/>
+            <g stroke="#d4ff3d" stroke-width="1" opacity=".18"><path d="M0 55h200M0 110h200M0 165h200M50 0v220M100 0v220M150 0v220"/></g>
+            <circle cx="100" cy="86" r="30" fill="#191d14" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M100 118c-30 0-52 20-56 52v50h112v-50c-4-32-26-52-56-52z" fill="#1b2015" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M80 60l20-14 20 14" stroke="#d4ff3d" stroke-width="1.6" opacity=".5"/>
+            <path d="M52 176l-16 44M148 176l16 44" stroke="#d4ff3d" stroke-width="1.4" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="cinfo"><b>Yassine</b><span>CrossTraining</span><p>Il adapte chaque séance à ton niveau du jour. La fatigue se gère, elle ne s'ignore pas.</p></div>
+      </article>
+      <article class="coach rv d3">
+        <div class="cimg">
+          <span class="tag">Femmes · Kids</span>
+          <svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <rect width="200" height="220" fill="#10130c"/>
+            <g stroke="#d4ff3d" stroke-width="1" opacity=".18"><path d="M0 55h200M0 110h200M0 165h200M50 0v220M100 0v220M150 0v220"/></g>
+            <circle cx="100" cy="86" r="30" fill="#191d14" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M100 118c-30 0-52 20-56 52v50h112v-50c-4-32-26-52-56-52z" fill="#1b2015" stroke="#d4ff3d" stroke-width="1.5" opacity=".85"/>
+            <path d="M64 168c12-14 24-20 36-20s24 6 36 20" stroke="#d4ff3d" stroke-width="1.4" opacity=".4"/>
+            <path d="M100 138v28" stroke="#d4ff3d" stroke-width="1.2" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="cinfo"><b>Salma</b><span>Cours femmes &amp; enfants</span><p>Pédagogue avant tout. Elle construit la confiance avant de construire la charge.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad facilities" id="facilities">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>Les lieux</div>
+        <h2>1 200 m² pour <em>tout faire.</em></h2>
+      </div>
+      <p class="r">Un seul lieu, plusieurs zones. On a pensé l'espace pour qu'on puisse <b>soulever, frapper, courir et récupérer</b> sans se marcher dessus.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac big rv">
+        <span class="chip">Zone force</span>
+        <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="480" fill="#0d0f0b"/>
+          <g stroke="#d4ff3d" stroke-width="1" opacity=".12"><path d="M0 80h600M0 160h600M0 240h600M0 320h600M0 400h600M80 0v480M160 0v480M240 0v480M320 0v480M400 0v480M480 0v480M560 0v480"/></g>
+          <g stroke="#d4ff3d" stroke-width="2.4" opacity=".65" fill="none">
+            <path d="M120 300h360M120 300l-30 80M480 300l30 80M110 340h380"/>
+            <rect x="150" y="210" width="80" height="90" rx="3"/>
+            <rect x="370" y="210" width="80" height="90" rx="3"/>
+            <path d="M230 255h140"/>
+            <circle cx="110" cy="255" r="34"/><circle cx="490" cy="255" r="34"/>
+          </g>
+          <g stroke="#d4ff3d" stroke-width="2" opacity=".3"><path d="M40 440h520"/><path d="M60 440v-30M540 440v-30"/></g>
+          <circle cx="300" cy="120" r="62" stroke="#d4ff3d" stroke-width="1.2" opacity=".22"/>
+        </svg>
+        <div class="ov"></div>
+        <div class="fc"><h4>Le plateau force</h4><p>Six plateformes, racks, haltères jusqu'à 60 kg, barres olympiques et machines de tirage. Assez pour ne jamais attendre.</p></div>
+      </div>
+      <div class="fac rv d1">
+        <span class="chip">Combat</span>
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="260" fill="#0d0f0b"/>
+          <g stroke="#d4ff3d" stroke-width="1" opacity=".12"><path d="M0 65h400M0 130h400M0 195h400M80 0v260M160 0v260M240 0v260M320 0v260"/></g>
+          <rect x="80" y="90" width="240" height="140" stroke="#d4ff3d" stroke-width="2.2" opacity=".6" fill="none"/>
+          <path d="M80 90l40-30h240l-40 30" stroke="#d4ff3d" stroke-width="1.6" opacity=".35" fill="none"/>
+          <path d="M320 90l40-30v140l-40 30" stroke="#d4ff3d" stroke-width="1.6" opacity=".35" fill="none"/>
+          <g stroke="#d4ff3d" stroke-width="1.6" opacity=".5"><path d="M140 110v100M200 110v100M260 110v100M110 160h180"/></g>
+        </svg>
+        <div class="ov"></div>
+        <div class="fc"><h4>Ring &amp; zone frappe</h4><p>Un ring, des sacs lourds et de l'espace pour le travail technique.</p></div>
+      </div>
+      <div class="fac rv d2">
+        <span class="chip">Cours</span>
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="260" fill="#0d0f0b"/>
+          <g stroke="#d4ff3d" stroke-width="1" opacity=".12"><path d="M0 65h400M0 130h400M0 195h400M80 0v260M160 0v260M240 0v260M320 0v260"/></g>
+          <g stroke="#d4ff3d" stroke-width="2" opacity=".55" fill="none">
+            <path d="M60 200h280M90 200v-60M310 200v-60M90 140h220"/>
+            <path d="M140 140v-40M260 140v-40M140 100h120"/>
+            <circle cx="200" cy="76" r="20"/>
+          </g>
+          <path d="M60 220h280" stroke="#d4ff3d" stroke-width="1.2" opacity=".25"/>
+        </svg>
+        <div class="ov"></div>
+        <div class="fc"><h4>Studio collectif</h4><p>Une salle dédiée aux cours femmes et enfants, à l'écart du plateau.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad pricing" id="pricing">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>L'abonnement</div>
+        <h2>Des tarifs <em>clairs.</em></h2>
+      </div>
+      <div>
+        <p class="r" style="margin-bottom:14px">Pas de frais d'inscription cachés, pas de contrat qui te piège. Tu paies pour t'entraîner, point.</p>
+        <div class="bill-toggle" id="billToggle" role="group" aria-label="Choisir la facturation">
+          <button class="on" data-bill="month">Mensuel</button>
+          <button data-bill="year">Annuel <em>−15%</em></button>
+        </div>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <div class="pn">Essentiel</div>
+        <div class="pp"><b class="price" data-m="349" data-y="297">349</b><small>MAD / mois</small></div>
+        <div class="save" data-save-m="" data-save-y="2 mois offerts — soit 3 564 MAD / an"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Accès musculation &amp; open gym</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Horaires 6 h – 23 h</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Programme de départ écrit</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Cours collectifs</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Suivi mensuel personnalisé</li>
+        </ul>
+        <a class="btn ghost" href="#trial">Choisir Essentiel</a>
+      </article>
+
+      <article class="plan feat rv d1">
+        <span class="flag">Le plus choisi</span>
+        <div class="pn">Performance</div>
+        <div class="pp"><b class="price" data-m="549" data-y="467">549</b><small>MAD / mois</small></div>
+        <div class="save" data-save-m="" data-save-y="2 mois offerts — soit 5 604 MAD / an"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Tout l'Essentiel</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Tous les cours collectifs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Boxe &amp; CrossTraining illimités</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Suivi mensuel + plan de progression</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Accès invité 1×/mois</li>
+        </ul>
+        <a class="btn" href="#trial">Choisir Performance</a>
+      </article>
+
+      <article class="plan rv d2">
+        <div class="pn">Élite</div>
+        <div class="pp"><b class="price" data-m="799" data-y="679">799</b><small>MAD / mois</small></div>
+        <div class="save" data-save-m="" data-save-y="2 mois offerts — soit 8 148 MAD / an"></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Tout le Performance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>2 séances privées / mois</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Analyse vidéo technique</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Programme compétition</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Accès invité 2×/mois</li>
+        </ul>
+        <a class="btn ghost" href="#trial">Choisir Élite</a>
+      </article>
+    </div>
+    <div class="plan-note rv d3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      Tous les abonnements incluent l'essai de 7 jours, sans engagement. Tarifs de démonstration en dirhams.
+    </div>
+  </div>
+</section>
+
+<section class="pad calc" id="calcul">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="l">
+        <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>Outils</div>
+        <h2>Teste tes <em>chiffres.</em></h2>
+      </div>
+      <p class="r">Deux petits calculateurs pour situer ton entraînement. Ce sont des estimations, <b>pas un diagnostic médical</b>.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-card rv">
+        <h3>Ton 1RM estimé</h3>
+        <p>Entre une charge que tu soulèves et le nombre de répétitions propres. On estime ta charge maximale sur une seule répétition (formule d'Epley).</p>
+        <div class="cfields">
+          <div class="cfield">
+            <label for="ormLoad">Charge (kg)</label>
+            <input id="ormLoad" type="number" min="1" max="500" step="0.5" value="80" inputmode="decimal">
+          </div>
+          <div class="cfield">
+            <label for="ormReps">Répétitions</label>
+            <input id="ormReps" type="number" min="1" max="12" step="1" value="5" inputmode="numeric">
+          </div>
+        </div>
+        <div class="cout">
+          <div>
+            <div class="cl">Maximum estimé</div>
+            <div class="cv"><span id="ormOut">93</span><small>kg</small></div>
+          </div>
+          <div class="ch" id="ormHint"><b>Force</b>Charge lourde, peu de reps : bon terrain de force.</div>
+        </div>
+        <div class="calc-foot">Estimation indicative, à vérifier avec un coach avant toute tentative lourde.</div>
+      </div>
+
+      <div class="calc-card rv d1">
+        <h3>Ton IMC</h3>
+        <p>Indice de masse corporelle, pour donner un ordre de grandeur. Il ne distingue pas masse musculaire et masse grasse — un athlète musclé peut être « au-dessus » sans souci.</p>
+        <div class="cfields">
+          <div class="cfield">
+            <label for="bmiWeight">Poids (kg)</label>
+            <input id="bmiWeight" type="number" min="30" max="250" step="0.5" value="75" inputmode="decimal">
+          </div>
+          <div class="cfield">
+            <label for="bmiHeight">Taille (cm)</label>
+            <input id="bmiHeight" type="number" min="120" max="230" step="1" value="178" inputmode="numeric">
+          </div>
+        </div>
+        <div class="cout">
+          <div>
+            <div class="cl">Indice de masse corporelle</div>
+            <div class="cv"><span id="bmiOut">23,7</span><small>IMC</small></div>
+          </div>
+          <div class="ch" id="bmiHint"><b>Dans la norme</b>Continue à construire, sans forcer sur le poids.</div>
+        </div>
+        <div class="cbar" aria-hidden="true"><i id="bmiBar"></i></div>
+        <div class="calc-foot">Fourchette indicative adulte : 18,5 – 25. À interpréter avec un professionnel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad faq" id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="shead rv">
+        <div class="l">
+          <div class="eye"><span class="slashes"><i></i><i></i><i></i></span>Questions</div>
+          <h2>Avant de <em>venir.</em></h2>
+        </div>
+        <p class="r">Tout ce qu'on nous demande le plus souvent à l'accueil. Si ta question n'y est pas, écris-nous, on répond.</p>
+      </div>
+      <div class="faq-list rv d1">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Je n'ai jamais fait de musculation, je peux commencer ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Oui, et c'est même le meilleur moment. Chaque nouvel abonné a un <b>bilan de départ</b> avec un coach : on regarde tes mouvements de base, on fixe des charges réalistes et on écrit un programme simple. Personne ne te lâche seul devant un rack.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">L'essai de 7 jours est-il vraiment gratuit ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Oui. Tu réserves ta semaine d'essai, tu testes les cours et le plateau, et tu décides après. <b>Aucune carte bancaire demandée</b>, aucun engagement. Si tu t'inscris ensuite, la semaine compte comme première semaine d'abonnement.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Faut-il réserver les cours collectifs ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Les cours sont limités à 12 places, donc oui : réserve via l'app ou à l'accueil. Tu peux annuler sans frais jusqu'à <b>2 heures avant</b>. Si tu réserves et ne viens pas trois fois, on te demandera de laisser ta place à quelqu'un d'autre.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Les cours femmes sont-ils accessibles aux débutantes ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Complètement. Le créneau femmes se déroule dans le studio dédié, à l'écart du plateau, avec une coach. On y travaille la force, la posture et la mobilité, <b>à ton rythme</b>. Aucune expérience n'est requise.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Y a-t-il des douches et des vestiaires ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Oui : vestiaires, douches et casiers à cadenas (apporte le tien). On demande simplement de laisser les espaces propres pour la personne suivante.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Puis-je suspendre mon abonnement ?<span class="ic" aria-hidden="true"></span></button>
+          <div class="faq-a"><p>Une suspension est possible une fois par an, jusqu'à <b>un mois</b>, sur justificatif (voyage, blessure, examens). Préviens l'accueil au moins une semaine avant.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trial" id="trial">
+  <div class="wrap">
+    <div class="trial-grid">
+      <div class="rv">
+        <h2>7 jours.<br>Gratuit.<br><em>Sans blabla.</em></h2>
+        <p class="tlead">Viens tester le club une semaine entière : plateau, cours collectifs, boxe ou CrossTraining. <b>Tu choisis ton programme</b>, on s'occupe du reste. Si ça ne te plaît pas, tu repars — sans frais.</p>
+        <div class="tfeatures">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Bilan offert</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Sans engagement</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Matériel fourni</span>
+        </div>
+      </div>
+      <div class="rv d1">
+        <form class="trial-form" id="trialForm" novalidate>
+          <div id="tfBody">
+            <h3>Réserve ta semaine</h3>
+            <p>Réponse sous 24 h. Aucune carte requise.</p>
+            <div class="tf-row">
+              <div class="tfield"><label for="tfName">Prénom</label><input id="tfName" name="prenom" type="text" placeholder="Ton prénom" required></div>
+              <div class="tfield"><label for="tfLast">Nom</label><input id="tfLast" name="nom" type="text" placeholder="Ton nom" required></div>
+            </div>
+            <div class="tfield"><label for="tfPhone">WhatsApp</label><input id="tfPhone" name="tel" type="tel" placeholder="06 00 00 00 00" required></div>
+            <div class="tfield"><label for="tfProg">Programme souhaité</label>
+              <select id="tfProg" name="programme">
+                <option>Musculation &amp; force</option>
+                <option>CrossTraining</option>
+                <option>Boxe anglaise</option>
+                <option>Cours femmes</option>
+                <option>Atlas Kids (7–13 ans)</option>
+                <option>Je ne sais pas encore</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Réserver mon essai
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="fine">Démonstration : le formulaire ne transmet aucune donnée.</p>
+          </div>
+          <div class="tdone" id="tDone" role="status">
+            <div class="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg></div>
+            <b>C'est noté.</b>
+            <p>On te rappelle sous 24 h pour caler ta première séance. Prépare une tenue, on s'occupe du reste.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="logo" href="#top"><span class="mark" aria-hidden="true"></span><span>ATLAS<div><small>ATHLETIC · MEKNÈS</small></div></span></a>
+        <p>Club de force, de combat et de conditioning à Meknès. Un lieu, une exigence, une communauté.</p>
+        <div class="slashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="f-col">
+        <h5>Le club</h5>
+        <a href="#club">Notre approche</a>
+        <a href="#programs">Programmes</a>
+        <a href="#coaches">Coachs</a>
+        <a href="#facilities">Les lieux</a>
+      </div>
+      <div class="f-col">
+        <h5>Venir</h5>
+        <a href="#schedule">Planning</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#calcul">Calculateurs</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="f-col">
+        <h5>Horaires</h5>
+        <div class="f-hours"><span>Lun — Ven</span><b>6 h – 23 h</b></div>
+        <div class="f-hours"><span>Samedi</span><b>9 h – 20 h</b></div>
+        <div class="f-hours"><span>Dimanche</span><b>9 h – 14 h</b></div>
+        <span style="margin-top:14px;color:var(--dim);font-size:12.5px">Avenue des F.A.R.,<br>Meknès · Maroc</span>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Atlas Athletic — Démo concept par Atlas Pixel</span>
+      <span class="ap"><i></i>Conçu à Meknès</span>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

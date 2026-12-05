@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian — Vos finances, enfin lisibles</title>
+<meta name="description" content="Meridian, concept de fintech pour suivre son épargne, ses poches et ses devises. Une démo Atlas Pixel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-top">
+      <div class="ld-mark">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="6" ry="13" stroke="currentColor" stroke-width="1.1"/><path d="M3 16h26" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></svg>
+      </div>
+      <div class="ld-name">meridian<small>CONCEPT · ATLAS PIXEL</small></div>
+    </div>
+    <div class="ld-log" id="ldLog"></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-pct"><span>INITIALISATION — 0%</span><span id="ldPct">00</span></div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Meridian, retour en haut">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="6" ry="13" stroke="currentColor" stroke-width="1.1"/><path d="M3 16h26" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="2.5" fill="#c8f02a"/></svg>
+      meridian
+    </a>
+    <div class="nlinks">
+      <a href="#constat">Le constat</a>
+      <a href="#produit">Produit</a>
+      <a href="#application">Application</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <div class="nstate"><i></i>CONCEPT · DÉMO</div>
+      <a class="ncta" href="#liste">Rejoindre la liste
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="tag rv"><i></i>CONCEPT PRODUIT · ÉDITION 2026</span>
+      <h1 class="rv">Vos finances,<br><em>enfin lisibles</em>.</h1>
+      <p class="rv">Meridian réunit vos comptes, vos poches d'épargne et vos devises dans un tableau de bord calme. Une lecture nette de <b>ce que vous avez</b>, de ce qui bouge, et de ce qui compte vraiment.</p>
+      <div class="hctas rv">
+        <a class="btn" href="#liste">Rejoindre la liste
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+        <a class="btn ghost" href="#produit">Explorer le produit</a>
+      </div>
+      <div class="hero-notes rv">
+        <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5"/></svg><b>MAD</b> · EUR · USD</span>
+        <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5"/></svg>Lecture seule par défaut</span>
+        <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3"/><path d="M5 8.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5"/></svg>Aucune donnée revendue</span>
+      </div>
+    </div>
+
+    <div class="dash rv" id="dashboard" aria-label="Tableau de bord de démonstration">
+      <div class="dash-top">
+        <div>
+          <span class="dash-lbl mono">PORTEFEUILLE · DÉMONSTRATION</span>
+          <div class="dash-net">
+            <small>VALEUR TOTALE</small>
+            <b class="mono" id="bal">284 930,20</b>
+            <span class="dash-delta mono up" id="delta">+2,44 %</span>
+          </div>
+        </div>
+        <div class="dash-live"><i></i>DÉMO</div>
+      </div>
+      <div class="ranges" role="group" aria-label="Période du graphique">
+        <button class="rng active" data-range="1J" aria-pressed="true" type="button">1J</button>
+        <button class="rng" data-range="1S" aria-pressed="false" type="button">1S</button>
+        <button class="rng" data-range="1M" aria-pressed="false" type="button">1M</button>
+      </div>
+      <div class="mchart" id="chart">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="acg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8f02a" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#c8f02a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="area" id="area" fill="url(#acg)"></path>
+          <line class="guide" id="guide" x1="0" x2="0" y1="0" y2="260" stroke="#c8f02a" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>
+          <path class="line" id="line" fill="none" stroke="#c8f02a" stroke-width="2.4" vector-effect="non-scaling-stroke"></path>
+          <circle class="dot" id="dot" r="4.5" fill="#0e110d" stroke="#c8f02a" stroke-width="2.4" opacity="0"/>
+        </svg>
+        <div class="tip mono" id="tip"></div>
+      </div>
+      <div class="hold">
+        <div class="hold-row"><span>Poche sécurité</span><b>42 000,00</b><span class="alloc"><i style="--w:44%"></i></span></div>
+        <div class="hold-row"><span>Poche voyage</span><b>18 400,00</b><span class="alloc"><i style="--w:22%"></i></span></div>
+        <div class="hold-row"><span>Portefeuille MASI</span><b>96 250,00</b><span class="alloc"><i style="--w:62%"></i></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span>MAD / EUR <b>10,84</b> <em class="down">−0,04 %</em></span>
+        <span>MAD / USD <b>9,92</b> <em class="up">+0,11 %</em></span>
+        <span>MASI <b>13 402,8</b> <em class="up">+0,42 %</em></span>
+        <span>OR <b>24 590</b> <em class="up">+0,8 %</em></span>
+        <span>CAC 40 <b>8 112,3</b> <em class="down">−0,18 %</em></span>
+        <span>EURIBOR 3M <b>2,41 %</b> <em class="down">−0,02</em></span>
+        <span>INDICATIFS · DÉMO <b>LECTURE SEULE</b></span>
+      </div>
+      <div class="ticker-set">
+        <span>MAD / EUR <b>10,84</b> <em class="down">−0,04 %</em></span>
+        <span>MAD / USD <b>9,92</b> <em class="up">+0,11 %</em></span>
+        <span>MASI <b>13 402,8</b> <em class="up">+0,42 %</em></span>
+        <span>OR <b>24 590</b> <em class="up">+0,8 %</em></span>
+        <span>CAC 40 <b>8 112,3</b> <em class="down">−0,18 %</em></span>
+        <span>EURIBOR 3M <b>2,41 %</b> <em class="down">−0,02</em></span>
+        <span>INDICATIFS · DÉMO <b>LECTURE SEULE</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section id="constat">
+  <div class="wrap">
+    <div class="manifesto">
+      <div class="sec-head rv">
+        <div class="k"><i></i>LE CONSTAT</div>
+        <h2>On ne manque pas d'argent.<br>On manque de <em>visibilité</em>.</h2>
+        <div class="body" style="margin-top:26px">
+          <p>Un compte ici, une poche d'épargne là, un virement en euros oublié, un portefeuille qui vit sa vie de son côté. Le patrimoine se disperse, et la lecture devient un travail à plein temps.</p>
+          <p><b>Meridian remet de l'ordre.</b> Une seule vue, des chiffres qui parlent, des décisions prises sans stress. Pas de dashboard spectaculaire qui cache le principal : juste une vérité calme, mise en forme.</p>
+        </div>
+        <div class="concept-note rv">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.5v5.2M12 7.4v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span><b>Meridian est un concept de démonstration</b> imaginé par Atlas Pixel. Ce n'est ni une banque, ni un établissement agréé. Aucun compte réel, aucune donnée client, aucune régulation revendiquée.</span>
+        </div>
+      </div>
+      <div>
+        <div class="quote-panel rv">
+          <div class="qmark">“</div>
+          <blockquote>Un bon outil financier ne vous crie pas dessus. Il vous montre la vérité, calmement.</blockquote>
+          <cite>PRINCIPE DE CONCEPTION — MERIDIAN</cite>
+        </div>
+      </div>
+    </div>
+    <div class="principles" data-stagger>
+      <div class="principle rv"><b>0</b><span>FRAIS CACHÉS<br>DANS L'OFFRE DE DÉMONSTRATION</span></div>
+      <div class="principle rv"><b>0</b><span>VIREMENT POSSIBLE<br>DEPUIS L'APPLICATION</span></div>
+      <div class="principle rv"><b>0</b><span>REVENTE DE DONNÉES<br>DANS L'ARCHITECTURE PRÉVUE</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="produit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="k"><i></i>LE PRODUIT</div>
+      <h2>Six outils.<br>Une seule <em>respiration</em>.</h2>
+      <p class="lead">Assez de fonctions pour reprendre la main, jamais assez pour vous noyer. Chaque outil répond à une question simple que vous vous posez déjà.</p>
+    </div>
+
+    <div class="bento" data-stagger>
+      <article class="bcard span7 rv">
+        <span class="bnum">01 / POChes D'ÉPARGNE</span>
+        <h3>Une poche par projet, pas un pot commun.</h3>
+        <p>Voyage, matelas de sécurité, apport immobilier, nouvelles études. Chaque poche a son objectif, sa date et sa jauge. L'argent reste fongible ; la lecture ne l'est plus.</p>
+        <div class="pstack" aria-hidden="true">
+          <div class="pocket"><span>Voyage · Japon<small>Objectif · 24 000 MAD</small></span><b>18 400,00</b></div>
+          <div class="pocket"><span>Sécurité<small>Objectif · 60 000 MAD</small></span><b>42 000,00</b></div>
+          <div class="pocket"><span>Apport immobilier<small>Objectif · 120 000 MAD</small></span><b>63 500,00</b></div>
+        </div>
+      </article>
+
+      <article class="bcard span5 acid rv">
+        <span class="bnum">02 / ARRONDIS</span>
+        <h3>Les centimes font le coussin.</h3>
+        <p>Chaque dépense est arrondie au dirham supérieur. La différence tombe dans la poche de votre choix. 1,50 par-ci, 4,00 par-là : à la fin du mois, un vrai écart.</p>
+        <div class="roundup" aria-hidden="true">
+          <div class="coin"><b>12,50</b><small>MAD</small></div>
+          <div class="arrowline"></div>
+          <div class="coin dest"><b>13,00</b><small>POCHE</small></div>
+        </div>
+        <div class="roundcap">Arrondi de 0,50 MAD → « Voyage ».<br>Activable et désactivable en un geste.</div>
+      </article>
+
+      <article class="bcard rv">
+        <span class="bnum">03 / DEVISES</span>
+        <h3>MAD, EUR, USD.<br>Un seul regard.</h3>
+        <p>Soldes par devise, taux indicatifs et conversion simulée. Vous voyez enfin l'effet des changes sur l'ensemble de votre patrimoine.</p>
+        <div class="fx" aria-hidden="true">
+          <div class="fx-row"><span class="cur">MAD</span><b>184 220,00</b><small>+0,0 %</small></div>
+          <div class="fx-row"><span class="cur">EUR</span><b>6 840,00</b><small>+0,3 %</small></div>
+          <div class="fx-row"><span class="cur">USD</span><b>2 310,00</b><small>−0,1 %</small></div>
+        </div>
+        <div class="fx-note">Taux de démonstration · non temps réel</div>
+      </article>
+
+      <article class="bcard rv">
+        <span class="bnum">04 / ALERTES</span>
+        <h3>Rares. Utiles.<br>Réglables.</h3>
+        <p>Seuil de poche atteint, dépense inhabituelle, taux qui bascule. Meridian prévient quand ça compte, et se tait le reste du temps.</p>
+        <div class="alerts" aria-hidden="true">
+          <div class="al hot"><span>Poche « Voyage » à 80 %</span><span>IL Y A 2 J</span></div>
+          <div class="al"><span>Dépense inhabituelle · 1 240 MAD</span><span>HIER</span></div>
+          <div class="al"><span>Nouveau taux EUR / MAD</span><span>09:12</span></div>
+        </div>
+      </article>
+
+      <article class="bcard dark rv">
+        <span class="bnum">05 / PROJECTION</span>
+        <h3>Un objectif.<br>Un horizon.</h3>
+        <p>Faites glisser, regardez. Une projection volontairement prudente, sans promesse de rendement : juste de l'arithmétique honnête.</p>
+        <div class="proj">
+          <div class="proj-out">
+            <div><b id="projMonthlyOut">1 200 MAD</b><small>CHAQUE MOIS</small></div>
+            <div><b id="projTotal">72 000 MAD</b><small id="projHorizon">SUR 5 ANS · 0 %</small></div>
+          </div>
+          <div class="slider-row">
+            <label for="projMonthly"><span>ÉPARGNE MENSUELLE</span><output id="projMonthlyVal">1 200 MAD</output></label>
+            <input type="range" id="projMonthly" min="200" max="5000" step="100" value="1200" aria-label="Épargne mensuelle en dirhams">
+          </div>
+          <div class="slider-row">
+            <label for="projYears"><span>HORIZON</span><output id="projYearsVal">5 ans</output></label>
+            <input type="range" id="projYears" min="1" max="15" step="1" value="5" aria-label="Horizon en années">
+          </div>
+          <div class="proj-note">Hypothèse illustrative à 0 % de rendement. Aucun gain n'est promis.</div>
+        </div>
+      </article>
+
+      <article class="bcard span12 rv">
+        <span class="bnum">06 / RAPPORTS</span>
+        <h3>Dix lignes. Pas un PDF de quarante pages.</h3>
+        <div class="report">
+          <div class="report-doc" aria-hidden="true">
+            <div class="rd-head"><span>RAPPORT MENSUEL · NOV. 2026</span><b>LECTURE 2 MIN</b></div>
+            <div class="rd-lines"><i></i><i></i><i class="hi"></i><i></i><i></i></div>
+            <div class="rd-foot"><span>3 POCHES · 3 DEVISES</span><span>EXPORT CSV DISPONIBLE</span></div>
+          </div>
+          <div class="report-side">
+            <div class="rs">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div><b>Ce qui a monté, ce qui a baissé.</b><span>Une synthèse en français, sans jargon ni graphique décoratif.</span></div>
+            </div>
+            <div class="rs">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div><b>Toujours exportable.</b><span>CSV, imprime ou suppression : vos données ne sont jamais prisonnières.</span></div>
+            </div>
+            <div class="rs">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4.5l3 1.8" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div><b>Une fois par mois, pas plus.</b><span>Vous choisissez le jour et le canal. Le reste du temps, Meridian reste discret.</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="how" id="etapes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="k"><i></i>COMMENT ÇA MARCHE</div>
+      <h2>Trois gestes.<br>Pas de <em>tunnel</em>.</h2>
+      <p class="lead">Meridian s'installe en quelques minutes et se consulte en quelques secondes. Le produit s'efface derrière ce qu'il vous montre.</p>
+    </div>
+    <div class="steps" data-stagger>
+      <div class="step rv">
+        <div class="step-num"><span>01 / RELIER</span><span class="dot"></span></div>
+        <h3>Reliez, en lecture seule.</h3>
+        <p>Ajoutez vos comptes via un agrégateur simulé dans cette démo. Aucun identifiant bancaire n'est stocké. Vous choisissez précisément ce que Meridian peut voir.</p>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 15l6-6M7.5 12.5l-2 2a3.5 3.5 0 005 5l2-2M16.5 11.5l2-2a3.5 3.5 0 00-5-5l-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="step rv">
+        <div class="step-num"><span>02 / RANGER</span><span class="dot"></span></div>
+        <h3>Rangez dans des poches.</h3>
+        <p>Créez vos objectifs, activez les arrondis, répartissez les devises. L'application recalcule les jauges en continu, sans que vous ayez à tenir un tableur.</p>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M9 10v9" stroke="currentColor" stroke-width="1.5"/></svg></div>
+      </div>
+      <div class="step rv">
+        <div class="step-num"><span>03 / DÉCIDER</span><span class="dot"></span></div>
+        <h3>Lisez, puis décidez.</h3>
+        <p>Chaque semaine, une synthèse. Chaque mois, un rapport court. Vous gardez la main sur chaque décision — Meridian ne décide jamais à votre place.</p>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18l5-5 3.5 3L20 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="how-note"><i></i>Démonstration : les connexions sont simulées, aucune banque n'est réellement contactée.</div>
+  </div>
+</section>
+
+<section id="application">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="k"><i></i>L'APPLICATION</div>
+      <h2>Le portefeuille<br>tient dans la <em>poche</em>.</h2>
+    </div>
+    <div class="app-grid">
+      <div class="app-copy rv">
+        <p>Trois écrans suffisent pour comprendre. Un aperçu qui respire, des poches lisibles, des alertes qui ne hurlent pas. <b>Le reste, c'est du détail.</b></p>
+        <div class="ptabs" role="tablist" aria-label="Écrans de l'application">
+          <button class="ptab active" data-screen="apercu" role="tab" aria-selected="true" type="button">Aperçu</button>
+          <button class="ptab" data-screen="poches" role="tab" aria-selected="false" type="button">Poches</button>
+          <button class="ptab" data-screen="alertes" role="tab" aria-selected="false" type="button">Alertes</button>
+        </div>
+        <div class="app-list">
+          <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Aperçu immédiat.</b> Le total, la variation et les poches principales sur un seul écran.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Poches actionnables.</b> Créer, alimenter, archiver — sans quitter l'application.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Alertes maîtrisées.</b> Trois réglages, pas trente. Vous pouvez tout couper en un geste.</span></div>
+        </div>
+      </div>
+
+      <div class="phone-stage rv">
+        <div class="phone-tags" aria-hidden="true">
+          <div class="phone-tag">LECTURE SEULE</div>
+          <div class="phone-tag">3 DEVISES</div>
+          <div class="phone-tag">ALERTES RARES</div>
+        </div>
+        <div class="phone" aria-label="Aperçu de l'application Meridian">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status"><span>09:41</span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
+
+            <div class="app-screen active" data-screen="apercu">
+              <div class="scr-head">
+                <div><small>BONJOUR</small><b>Yasmine</b></div>
+                <span class="scr-avatar">Y</span>
+              </div>
+              <div class="scr-bal">
+                <small>TOTAL · TOUTES DEVISES</small>
+                <b>284 930,20</b>
+                <span>+12,4 % DEPUIS JANVIER</span>
+              </div>
+              <svg class="scr-spark" viewBox="0 0 240 74" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f02a" stop-opacity=".28"/><stop offset="1" stop-color="#c8f02a" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,62 L30,56 L58,58 L88,44 L118,48 L148,33 L178,36 L208,20 L240,12 L240,74 L0,74 Z" fill="url(#sg)"/>
+                <path d="M0,62 L30,56 L58,58 L88,44 L118,48 L148,33 L178,36 L208,20 L240,12" fill="none" stroke="#c8f02a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="scr-chips"><span>MAD</span><span>EUR</span><span>USD</span></div>
+              <div class="scr-sec">
+                <div class="scr-sec-t">VOS POCHES</div>
+                <div class="scr-pocket">
+                  <div class="top"><span>Voyage · Japon</span><span>18 400</span></div>
+                  <div class="bar"><i style="--w:76%"></i></div>
+                  <div class="meta"><span>76 %</span><span>24 000 MAD</span></div>
+                </div>
+                <div class="scr-pocket">
+                  <div class="top"><span>Sécurité</span><span>42 000</span></div>
+                  <div class="bar"><i style="--w:70%"></i></div>
+                  <div class="meta"><span>70 %</span><span>60 000 MAD</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-screen" data-screen="poches">
+              <div class="scr-head">
+                <div><small>ESPACES</small><b>Mes poches</b></div>
+                <span class="scr-avatar">3</span>
+              </div>
+              <div class="scr-sec" style="margin-top:24px">
+                <div class="scr-sec-t">3 POCHES ACTIVES</div>
+                <div class="scr-pocket">
+                  <div class="top"><span>Voyage · Japon</span><span>18 400</span></div>
+                  <div class="bar"><i style="--w:76%"></i></div>
+                  <div class="meta"><span>76 % · OBJECTIF 24 000</span><span>ÉTÉ 2027</span></div>
+                </div>
+                <div class="scr-pocket">
+                  <div class="top"><span>Sécurité</span><span>42 000</span></div>
+                  <div class="bar"><i style="--w:70%"></i></div>
+                  <div class="meta"><span>70 % · OBJECTIF 60 000</span><span>EN COURS</span></div>
+                </div>
+                <div class="scr-pocket">
+                  <div class="top"><span>Apport immobilier</span><span>63 500</span></div>
+                  <div class="bar"><i style="--w:53%"></i></div>
+                  <div class="meta"><span>53 % · OBJECTIF 120 000</span><span>2029</span></div>
+                </div>
+                <div class="scr-pocket" style="border-style:dashed;background:transparent">
+                  <div class="top" style="color:#8e988b"><span>+ Nouvelle poche</span><span>—</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-screen" data-screen="alertes">
+              <div class="scr-head">
+                <div><small>RÉGLAGES</small><b>Alertes</b></div>
+                <span class="scr-avatar">2</span>
+              </div>
+              <div class="scr-sec" style="margin-top:24px">
+                <div class="scr-sec-t">RÉCENTES</div>
+                <div class="scr-alert"><span class="d"></span><div><b>Poche « Voyage » à 80 %</b><small>IL Y A 2 JOURS</small></div></div>
+                <div class="scr-alert"><span class="d"></span><div><b>Dépense inhabituelle · 1 240 MAD</b><small>HIER · 18:42</small></div></div>
+                <div class="scr-alert" style="opacity:.55"><span class="d"></span><div><b>Nouveau taux EUR / MAD</b><small>AUJOURD'HUI · 09:12</small></div></div>
+                <div class="scr-sec-t" style="margin-top:18px">PRÉFÉRENCES</div>
+                <div class="scr-alert" style="justify-content:space-between;align-items:center"><div><b>Seuils de poches</b><small>ACTIF</small></div><span style="font-family:var(--mono);font-size:10px;color:var(--acid)">ON</span></div>
+                <div class="scr-alert" style="justify-content:space-between;align-items:center"><div><b>Dépenses inhabituelles</b><small>ACTIF</small></div><span style="font-family:var(--mono);font-size:10px;color:var(--acid)">ON</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="security" id="securite">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="k"><i></i>SÉCURITÉ &amp; CONTRÔLE</div>
+      <h2>La confiance se dessine.<br>Elle ne se <em>promet</em> pas.</h2>
+      <p class="lead">Un outil qui voit vos chiffres doit être aussi discret qu'un carnet fermé. Voici l'intention d'architecture derrière le concept.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="sec-rows" data-stagger>
+        <div class="sec-row rv">
+          <div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 118 0v3" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <div><h3>Lecture seule, par défaut.</h3><p>Meridian ne peut pas initier de virement. Le produit est pensé pour regarder, simuler et planifier — jamais pour déplacer de l'argent.</p></div>
+        </div>
+        <div class="sec-row rv">
+          <div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3.2v5c0 4.4-2.9 7.3-7 8.8-4.1-1.5-7-4.4-7-8.8v-5L12 3z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h3>Chiffrement côté appareil.</h3><p>Dans l'architecture prévue, les données sensibles sont chiffrées avant stockage. Les clés restent sur votre appareil, pas dans un fichier partagé.</p></div>
+        </div>
+        <div class="sec-row rv">
+          <div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <div><h3>Transparence radicale.</h3><p>Chaque calcul est expliqué, chaque source datée. Exporter et effacer fait partie du produit, pas du service client.</p></div>
+        </div>
+      </div>
+      <div class="diagram rv" aria-hidden="true">
+        <div class="diagram-head"><span>MODÈLE DE DONNÉES</span><b>CONCEPT</b></div>
+        <div class="node">
+          <span class="idx">01</span>
+          <div><b>Votre appareil</b><small>CLÉS LOCALES · LECTURE SEULE</small></div>
+          <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="10" width="12" height="9" stroke="currentColor" stroke-width="1.6"/><path d="M9 10V7.5a3 3 0 016 0V10" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="wire"></div>
+        <div class="node">
+          <span class="idx">02</span>
+          <div><b>Meridian</b><small>CALCULS · AUCUNE OPÉRATION</small></div>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="wire"></div>
+        <div class="node">
+          <span class="idx">03</span>
+          <div><b>Vos comptes</b><small>AGRÉGATEUR SIMULÉ · CONSULTATION</small></div>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 12h5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <p class="diagram-note">Intention d'architecture pour la démonstration. Aucune certification, aucun agrément et aucun audit externe ne sont revendiqués.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="price-head">
+      <div class="sec-head rv">
+        <div class="k"><i></i>TARIFS</div>
+        <h2>Des prix en dirhams.<br>Sans <em>astérisque</em>.</h2>
+      </div>
+      <div class="ptoggle rv" role="group" aria-label="Cycles de facturation">
+        <button class="active" data-cycle="m" type="button">Mensuel</button>
+        <button data-cycle="a" type="button">Annuel −20 %</button>
+      </div>
+    </div>
+    <div class="plans" data-stagger>
+      <article class="plan rv">
+        <span class="pname">DÉCOUVERTE</span>
+        <div class="pamount"><span class="amount" data-m="0" data-a="0">0</span><span>MAD / MOIS</span></div>
+        <p class="pdesc">Pour prendre le contrôle, sans engagement et sans carte.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>2 comptes connectés (simulés)</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tableau de bord et 3 poches</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Alertes de seuil de base</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Export CSV</li>
+        </ul>
+        <a class="btn ghost" href="#liste">Commencer</a>
+      </article>
+
+      <article class="plan hot rv">
+        <span class="plan-tag">LE PLUS CHOISI</span>
+        <span class="pname">HORIZON</span>
+        <div class="pamount"><span class="amount" data-m="79" data-a="63">79</span><span>MAD / MOIS</span></div>
+        <p class="pdesc">Pour les patrimoines actifs, multi-comptes et multi-devises.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Comptes et poches illimités</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rapports mensuels rédigés</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Projections et simulateur</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Alertes avancées et arrondis</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Support prioritaire</li>
+        </ul>
+        <a class="btn" href="#liste">Essayer 30 jours</a>
+      </article>
+
+      <article class="plan rv">
+        <span class="pname">PATRIMOINE</span>
+        <div class="pamount"><span class="amount" data-m="179" data-a="143">179</span><span>MAD / MOIS</span></div>
+        <p class="pdesc">Pour gérer le patrimoine du foyer à plusieurs, sans friction.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout Horizon</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Jusqu'à 5 membres du foyer</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vue consolidée du foyer</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Accès comptable en lecture</li>
+        </ul>
+        <a class="btn ghost" href="#liste">Nous contacter</a>
+      </article>
+    </div>
+    <div class="plan-note rv"><i></i>Prix de démonstration. Aucun paiement réel n'est demandé, aucun abonnement n'est créé.</div>
+  </div>
+</section>
+
+<section class="compare" id="comparer">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="k"><i></i>COMPARER</div>
+      <h2>Ce que change une vraie<br>vue d'<em>ensemble</em>.</h2>
+      <p class="lead">Le tableur tient les chiffres. La banque tient un compte. Meridian tient la lecture d'ensemble — c'est son unique métier.</p>
+    </div>
+    <div class="tablewrap rv">
+      <table>
+        <thead>
+          <tr><th>BESOIN</th><th>TABLEUR</th><th>BANQUE EN LIGNE</th><th class="mer">MERIDIAN · CONCEPT</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vue consolidée multi-comptes</td><td><span class="cell no">À la main</span></td><td><span class="cell no">Partielle</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui</span></td></tr>
+          <tr><td>Poches d'objectifs</td><td><span class="cell no">Non</span></td><td><span class="cell no">Rare</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui, illimitées</span></td></tr>
+          <tr><td>MAD / EUR / USD réunis</td><td><span class="cell no">Non</span></td><td><span class="cell no">Séparé</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui</span></td></tr>
+          <tr><td>Alertes de seuil réglables</td><td><span class="cell no">Non</span></td><td><span class="cell no">Basique</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui, fines</span></td></tr>
+          <tr><td>Projection d'objectif</td><td><span class="cell no">Non</span></td><td><span class="cell no">Non</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui</span></td></tr>
+          <tr><td>Export et suppression</td><td><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oui</span></td><td><span class="cell no">Difficile</span></td><td class="mer"><span class="cell yes"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>En un clic</span></td></tr>
+          <tr><td>Prix mensuel de départ</td><td><span class="cell no">Gratuit</span></td><td><span class="cell no">Inclus</span></td><td class="mer"><span class="cell yes">Dès 0 MAD</span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">Comparaison illustrative d'un concept, pas un benchmark réel.</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="compare-note">Démonstration : aucun service tiers n'a été mesuré.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-wrap">
+      <div class="faq-side rv">
+        <div class="mini">
+          <span class="mono">QUESTIONS FRÉQUENTES</span>
+          <h3>Ce qu'on nous demande avant de tester.</h3>
+          <p>Meridian est un concept : les réponses ci-contre décrivent l'intention du produit, pas un service en production.</p>
+          <a href="#liste">Poser une question <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        </div>
+      </div>
+      <div class="faq rv">
+        <details class="fq"><summary>Meridian est-il une banque ?<i>+</i></summary><p>Non. Meridian est un concept de produit imaginé par Atlas Pixel. Ce n'est ni une banque, ni un établissement de paiement, ni un conseiller en investissement. Aucun agrément n'est revendiqué et aucune opération réelle n'est possible.</p></details>
+        <details class="fq"><summary>Puis-je vraiment connecter mes comptes ?<i>+</i></summary><p>Dans cette démonstration, non : les connexions et les soldes affichés sont simulés. L'architecture décrite prévoit un agrégateur agréé, en lecture seule, mais rien n'est branché dans ce fichier de démonstration.</p></details>
+        <details class="fq"><summary>Où vont mes données si je remplis le formulaire ?<i>+</i></summary><p>Nulle part. Le formulaire de liste d'attente est une simulation visuelle : aucun envoi réseau, aucun stockage, aucun email. Vous pouvez tester l'état de succès sans conséquence.</p></details>
+        <details class="fq"><summary>Les projections sont-elles des promesses de rendement ?<i>+</i></summary><p>Non. Le simulateur affiche une simple multiplication à 0 % de rendement, pour rester honnête. Aucun gain, aucune performance et aucun rendement ne sont garantis ni suggérés.</p></details>
+        <details class="fq"><summary>Combien de devises sont prévues ?<i>+</i></summary><p>Le concept met en avant trois devises — MAD, EUR et USD — pour couvrir les cas les plus fréquents d'un foyer marocain. L'ajout d'autres devises est envisagé, sans engagement.</p></details>
+        <details class="fq"><summary>Comment annuler ou exporter mes données ?<i>+</i></summary><p>Dans l'intention produit : un bouton d'export CSV, une suppression immédiate et une résiliation en un clic, sans ticket de support. Comme il s'agit d'une démo, ces actions ne sont pas connectées.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="list-sec" id="liste">
+  <div class="wrap list-grid">
+    <div class="rv">
+      <div class="k"><i></i>LISTE D'ATTENTE</div>
+      <h2>Soyez parmi les<br>premiers à <em>essayer</em>.</h2>
+      <p class="lead">Laissez un email pour recevoir la démo interactive. Dans ce concept, <b>le formulaire est une simulation</b> : rien n'est envoyé, rien n'est stocké.</p>
+      <div class="list-badge"><i></i>PLACES DE DÉMONSTRATION · ILLIMITÉES</div>
+    </div>
+    <div class="rv">
+      <div class="wform">
+        <h3>Rejoindre la liste</h3>
+        <p class="sub">Un prénom, un email, un profil. C'est tout.</p>
+        <form id="waitForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="wfName">PRÉNOM</label>
+              <input id="wfName" name="name" type="text" placeholder="Yasmine" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="wfEmail">EMAIL</label>
+              <input id="wfEmail" name="email" type="email" placeholder="vous@exemple.ma" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wfProfile">VOTRE PROFIL</label>
+            <select id="wfProfile" name="profile">
+              <option>Épargnant curieux</option>
+              <option>Investisseur débutant</option>
+              <option>Patrimoine multi-comptes</option>
+              <option>Famille / foyer</option>
+            </select>
+          </div>
+          <label class="check" for="wfOk">
+            <input id="wfOk" type="checkbox" checked>
+            <span>J'accepte d'être recontacté au sujet de cette démo. Aucune donnée n'est réellement conservée.</span>
+          </label>
+          <button class="btn" type="submit">Rejoindre la liste
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+          <p class="fine">Démo Atlas Pixel · aucune donnée transmise · aucun email envoyé.</p>
+        </form>
+        <div class="form-ok" id="formOk" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.2l3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Vous êtes sur la liste (démo).</b><span>Aucun email n'a été envoyé et aucune donnée n'a été enregistrée. Merci d'avoir testé le parcours.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="16" rx="6" ry="13" stroke="currentColor" stroke-width="1.1"/><path d="M3 16h26" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="2.5" fill="#c8f02a"/></svg>
+          meridian
+        </a>
+        <p>Le concept d'une finance personnelle lisible : des poches, des devises, des rapports courts et aucun bruit.</p>
+        <div class="faddr">Atlas Pixel — Studio web<br>Avenue Hassan II, Meknès, Maroc<br>Concept de démonstration · 2026</div>
+      </div>
+      <div class="fcol">
+        <h4>PRODUIT</h4>
+        <a href="#produit">Fonctions</a>
+        <a href="#application">Application</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#tarifs">Tarifs</a>
+      </div>
+      <div class="fcol">
+        <h4>COMPRENDRE</h4>
+        <a href="#constat">Le constat</a>
+        <a href="#etapes">Comment ça marche</a>
+        <a href="#comparer">Comparer</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="fcol">
+        <h4>ALLER PLUS LOIN</h4>
+        <a href="#liste">Liste d'attente</a>
+        <span>Démo Atlas Pixel</span>
+        <span>Meknès, Maroc</span>
+        <span>Lun–Ven · 9h–18h</span>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 MERIDIAN — <b>CONCEPT ATLAS PIXEL</b></span>
+      <span>CONÇU À MEKNÈS · AUCUNE DONNÉE RÉELLE</span>
+    </div>
+    <p class="fdisc">Meridian est une démonstration créative. Ce n'est pas une banque, un établissement de paiement ou un conseiller en investissement. Aucun agrément, aucune régulation et aucun partenariat bancaire ne sont revendiqués. Les chiffres, taux, soldes et projections affichés sont fictifs et servent uniquement à illustrer l'interface.</p>
+  </div>
+</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

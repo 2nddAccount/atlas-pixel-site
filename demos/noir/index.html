@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR — Cuisine de saison, feu ouvert · Meknès</title>
+<meta name="description" content="NOIR, maison de feu à Meknès. Menu dégustation en sept services, cuisine de saison, argile et braise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-top">Maison de feu · Meknès</div>
+    <div class="ld-ring">
+      <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46"/></svg>
+      <div class="ld-pct" id="ldPct">0</div>
+    </div>
+    <div class="ld-word"><span>N</span><span>O</span><span>I</span><span>R</span></div>
+    <div class="ld-note">Le feu s’allume</div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="NOIR, retour en haut">
+    <span class="brand-name">NOIR</span>
+    <span class="brand-sub">Cuisine de saison</span>
+  </a>
+  <div class="nav-links">
+    <a href="#manifeste">La maison</a>
+    <a href="#feu">Le feu</a>
+    <a href="#carte">La carte</a>
+    <a href="#chef">Le chef</a>
+    <a href="#ambiance">L’ambiance</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn line nav-res" href="#reserver">Réserver</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+      <span>Menu</span><i></i>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mm-label">NOIR — Médina, Meknès</span>
+  <div class="mm-links">
+    <a href="#manifeste">La maison</a>
+    <a href="#feu">Le feu</a>
+    <a href="#carte">La carte</a>
+    <a href="#chef">Le chef</a>
+    <a href="#ambiance">L’ambiance</a>
+    <a href="#maison">Horaires</a>
+    <a href="#faq">Questions</a>
+  </div>
+  <a class="btn solid mm-res" href="#reserver">Réserver une table</a>
+  <div class="mm-foot">Mardi — Samedi · 18:30 — 23:00<br>24 couverts, sur réservation.</div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="fire-arc" viewBox="0 0 1200 600" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="flameGrad" x1="600" y1="120" x2="600" y2="560" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#e07a43" stop-opacity="0"/>
+        <stop offset=".45" stop-color="#e07a43" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#f0e6d6" stop-opacity=".14"/>
+      </linearGradient>
+      <radialGradient id="emberCore" cx="0" cy="0" r="1" gradientTransform="translate(600 540) rotate(90) scale(230 430)">
+        <stop stop-color="#e07a43" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#e07a43" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="600" cy="548" rx="450" ry="70" fill="url(#emberCore)"/>
+    <path d="M338 548c10-74 70-112 92-186 18 62 54 72 84 30 38-54 8-120 54-204 22 86 66 150 62 246-3 84-58 150-142 150-64 0-136-10-150-36Z" stroke="url(#flameGrad)" stroke-width="1.3"/>
+    <path d="M470 548c4-48 38-78 52-132 16 42 34 50 56 18 22-32 12-78 38-118 10 54 44 98 38 160-5 50-34 84-84 84-34 0-92-2-100-12Z" stroke="url(#flameGrad)" stroke-width="1" opacity=".8"/>
+    <path d="M560 548c0-28 20-46 28-76 10 24 22 30 34 10 14-20 8-46 22-70 6 34 26 60 22 96-3 28-20 44-46 44-18 0-52 0-60-4Z" stroke="url(#flameGrad)" stroke-width=".9" opacity=".7"/>
+    <path d="M210 520c60-40 130-60 210-64M990 520c-60-40-130-60-210-64" stroke="#e07a43" stroke-opacity=".14" stroke-width="1"/>
+    <circle cx="470" cy="360" r="2" fill="#e07a43" opacity=".7"/>
+    <circle cx="720" cy="300" r="1.6" fill="#e07a43" opacity=".5"/>
+    <circle cx="640" cy="220" r="1.4" fill="#e07a43" opacity=".6"/>
+    <circle cx="540" cy="180" r="1.2" fill="#f0e6d6" opacity=".35"/>
+  </svg>
+  <div class="sparks" aria-hidden="true">
+    <i style="--x:-150px;--s:3px;--d:11s;--dl:0s"></i>
+    <i style="--x:90px;--s:2px;--d:13s;--dl:1.4s"></i>
+    <i style="--x:220px;--s:3px;--d:9s;--dl:2.6s"></i>
+    <i style="--x:-260px;--s:2px;--d:12s;--dl:3.8s"></i>
+    <i style="--x:20px;--s:4px;--d:14s;--dl:5.2s"></i>
+    <i style="--x:-70px;--s:2px;--d:10s;--dl:6.4s"></i>
+  </div>
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="hero-side left">Maison de feu — Meknès</div>
+  <div class="hero-side right">Cuisine de saison · Depuis 2019</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow rv" style="--d:.05s">
+      <span class="el">Un film culinaire</span><span class="dot"></span><span class="ln"></span><span class="el">En sept services</span>
+    </div>
+    <h1 class="hero-title">NOIR</h1>
+    <div class="hero-rule rv" style="--d:.18s"><span></span><b></b><span></span></div>
+    <p class="hero-sub rv" style="--d:.26s">La nuit commence par le feu.</p>
+    <p class="hero-desc rv" style="--d:.34s">Une table de vingt-quatre couverts au cœur de la médina. Ici, la braise, l’argile et le marché dictent le menu — jamais l’inverse.</p>
+    <div class="hero-ctas rv" style="--d:.44s">
+      <a class="btn solid" href="#reserver">Réserver une table</a>
+      <a class="btn ghost" href="#carte">Découvrir le menu</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="hf-item"><span>Menu Feu</span><strong>7 services</strong></div>
+    <div class="hf-item"><span>Menu dégustation</span><strong>450 MAD</strong></div>
+    <div class="hf-item"><span>Service</span><strong>18:30 — 23:00</strong></div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><i></i>Défiler</div>
+</header>
+
+<div class="tick" aria-hidden="true">
+  <div class="tick-track">
+    <div class="tick-group">
+      <span>Menu Feu — <b>7 services</b></span><em>◆</em>
+      <span><b>450 MAD</b></span><em>◆</em>
+      <span>Accord mets &amp; vins <b>+250 MAD</b></span><em>◆</em>
+      <span>Produits de saison</span><em>◆</em>
+      <span>Feu ouvert — <b>18:30</b></span><em>◆</em>
+      <span>Médina de Meknès</span><em>◆</em>
+      <span>24 couverts</span><em>◆</em>
+    </div>
+    <div class="tick-group">
+      <span>Menu Feu — <b>7 services</b></span><em>◆</em>
+      <span><b>450 MAD</b></span><em>◆</em>
+      <span>Accord mets &amp; vins <b>+250 MAD</b></span><em>◆</em>
+      <span>Produits de saison</span><em>◆</em>
+      <span>Feu ouvert — <b>18:30</b></span><em>◆</em>
+      <span>Médina de Meknès</span><em>◆</em>
+      <span>24 couverts</span><em>◆</em>
+    </div>
+  </div>
+</div>
+<section class="sec" id="manifeste">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">01 — La maison</span><span class="ln"></span><span class="label r">Médina · Meknès</span>
+    </div>
+    <div class="man-grid">
+      <div class="man-left">
+        <h2 class="rv">Le feu ne décore pas.<br><em>Il décide.</em></h2>
+        <div class="man-note rv" style="--d:.12s">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4 0 7-3 7-7 0-5-4-8-5-11-3 3-2 6-4 8-1-2-2-3-3-4-1 3-2 5-2 7 0 4 3 7 7 7Z" stroke="#e07a43" stroke-width="1.2"/><path d="M12 21c2 0 3.5-1.5 3.5-3.5 0-2.5-2-4-3-6-1.5 2-3.5 3.5-3.5 6 0 2 1.5 3.5 3 3.5Z" stroke="#e07a43" stroke-width=".9" opacity=".5"/></svg>
+          <span>Maison ouverte en 2019</span>
+        </div>
+      </div>
+      <div class="man-right">
+        <p class="lead rv" style="--d:.05s">NOIR est une petite maison de feu, posée dans la médina de Meknès. Vingt-quatre couverts, une salle, une cuisine ouverte sur la braise.</p>
+        <p class="rv" style="--d:.14s">Nous ne cherchons pas à impressionner par l’abondance. Un produit, un feu, le temps qu’il faut. Le reste — l’assiette, le service, la lumière — n’existe que pour accompagner ce geste.</p>
+        <p class="rv" style="--d:.22s">Chaque mois, le menu se réécrit au rythme du marché : légumes de l’Atlas, poissons de l’Atlantique, bêtes élevées autour de la ville. La carte ne suit pas une mode, elle suit une saison.</p>
+        <div class="sign rv" style="--d:.3s"><i></i><span>La maison NOIR</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv" style="--d:.04s"><span class="num"><span data-count="24">24</span></span><span class="lbl">couverts</span></div>
+      <div class="stat rv" style="--d:.12s"><span class="num"><span data-count="7">7</span></span><span class="lbl">services</span></div>
+      <div class="stat rv" style="--d:.2s"><span class="num ember"><span data-count="1">1</span></span><span class="lbl">feu</span></div>
+      <div class="stat rv" style="--d:.28s"><span class="num">2019</span><span class="lbl">ouverture</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec feu" id="feu">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">02 — Philosophie</span><span class="ln"></span><span class="label r">Braise de chêne</span>
+    </div>
+    <div class="feu-head">
+      <h2 class="rv">Trois<br><em>manières</em><br>de brûler.</h2>
+      <p class="rv" style="--d:.12s">Le feu n’est pas un décor : c’est l’outil principal de la maison. Il donne la couleur, le parfum et le tempo. Tout ce qui sort de la cuisine est passé par lui, d’une façon ou d’une autre.</p>
+    </div>
+    <div class="principles">
+      <article class="principle rv" style="--d:.04s">
+        <span class="pnum">01</span>
+        <h3>Un seul feu</h3>
+        <p>Une braise de chêne, entretenue du matin au service. Elle chauffe le four, saisit les viandes, fume les légumes et finit les sauces. Un seul foyer, mille usages.</p>
+        <span class="pnote">Chêne · olivier</span>
+      </article>
+      <article class="principle rv" style="--d:.14s">
+        <span class="pnum">02</span>
+        <h3>L’argile</h3>
+        <p>Tajines, plats et pots de terre cuite absorbent la chaleur et la rendent lentement. C’est une cuisine de patience, où le couvercle fait autant de travail que la main.</p>
+        <span class="pnote">Terre de Meknès</span>
+      </article>
+      <article class="principle rv" style="--d:.24s">
+        <span class="pnum">03</span>
+        <h3>La saison</h3>
+        <p>Le menu ne commence pas en cuisine, mais au marché. Ce qui est beau, mûr et juste ce matin-là décide de ce qui sera servi le soir. Rien n’est forcé hors saison.</p>
+        <span class="pnote">Marché de la ville</span>
+      </article>
+    </div>
+    <div class="feu-strip rv" style="--d:.1s">
+      <div class="fs-item"><span>07:00</span><strong>Le marché</strong></div>
+      <div class="fs-item"><span>16:00</span><strong>Le feu</strong></div>
+      <div class="fs-item"><span>18:30</span><strong>Le service</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="carte">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">03 — La carte</span><span class="ln"></span><span class="label r">Hiver 2026</span>
+    </div>
+    <div class="carte-top">
+      <h2 class="rv">Le Menu <em>Feu</em></h2>
+      <div class="carte-meta rv" style="--d:.1s">
+        <p>Sept services, une seule histoire. Le parcours change avec le marché ; les prix sont donnés à la carte, en dirhams.</p>
+        <div class="price-tag">450 <span>MAD</span></div>
+      </div>
+    </div>
+    <div class="carte-grid">
+      <div class="courses">
+        <article class="course rv" style="--d:.02s">
+          <span class="cnum">01</span>
+          <div class="cbody"><h3>Huître de Dakhla</h3><p>beurre d’algues · citron brûlé</p></div>
+          <span class="cprice">90 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.06s">
+          <span class="cnum">02</span>
+          <div class="cbody"><h3>Courge brûlée</h3><p>crème de noisette · graines torréfiées</p></div>
+          <span class="cprice">70 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.1s">
+          <span class="cnum">03</span>
+          <div class="cbody"><h3>Tartare de bœuf</h3><p>moutarde ancienne · câpres · jaune fumé</p></div>
+          <span class="cprice">95 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.14s">
+          <span class="cnum">04</span>
+          <div class="cbody"><h3>Turbot au feu de bois</h3><p>beurre noisette · fenouil confit</p></div>
+          <span class="cprice">180 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.18s">
+          <span class="cnum">05</span>
+          <div class="cbody"><h3>Pigeon des Doukkala</h3><p>figues rôties · jus au poivre</p></div>
+          <span class="cprice">210 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.22s">
+          <span class="cnum">06</span>
+          <div class="cbody"><h3>Agneau confit sept heures</h3><p>aubergine fumée · cumin · menthe</p></div>
+          <span class="cprice">195 <em>MAD</em></span>
+        </article>
+        <article class="course rv" style="--d:.26s">
+          <span class="cnum">07</span>
+          <div class="cbody"><h3>Chocolat 72 %</h3><p>sel de mer · huile d’olive</p></div>
+          <span class="cprice">70 <em>MAD</em></span>
+        </article>
+      </div>
+      <aside class="carte-aside rv" style="--d:.15s">
+        <div class="aside-card">
+          <span class="label">L’accord</span>
+          <h3>Mets &amp; vins</h3>
+          <div class="aside-price">+250 <span>MAD</span></div>
+          <p>Une sélection de vins choisis pour la braise : blancs tendus, rouges de soleil, une gourmandise sucrée pour finir.</p>
+          <div class="aside-sep"></div>
+          <span class="label">À savoir</span>
+          <p>Le menu est servi pour l’ensemble de la table. Les allergies et régimes se signalent à la réservation.</p>
+          <a class="btn line" href="#reserver">Réserver le menu</a>
+        </div>
+        <p class="carte-note">Prix en dirhams, service compris. La carte suit le marché et peut évoluer sans préavis.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="sec chef" id="chef">
+  <div class="wrap">
+    <div class="chef-grid">
+      <figure class="portrait rv">
+        <div class="portrait-art">
+          <svg class="portrait-lines" viewBox="0 0 400 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="#e07a43" stroke-opacity=".22">
+              <circle cx="200" cy="250" r="158"/>
+              <circle cx="200" cy="250" r="124" stroke-dasharray="2 7"/>
+              <circle cx="200" cy="250" r="88" stroke-opacity=".14"/>
+              <path d="M54 500c22-96 94-148 146-148s124 52 146 148"/>
+              <path d="M200 92v316" stroke-opacity=".12"/>
+              <path d="M92 250h216" stroke-opacity=".1"/>
+            </g>
+            <g stroke="#e07a43" stroke-opacity=".3">
+              <path d="M284 330c0-40 26-58 32-92 16 30 34 36 46 10 12-30-8-62 18-98 10 50 38 82 32 128-6 40-34 66-74 66-30 0-54-6-54-14Z"/>
+              <path d="M312 330c0-24 14-36 18-58 10 18 20 22 28 6 10-18 0-38 14-58 4 28 20 48 16 72-3 22-20 38-42 38-18 0-34 0-34 0Z" stroke-opacity=".5"/>
+            </g>
+          </svg>
+          <span class="portrait-mark">Y</span>
+        </div>
+        <span class="portrait-no">04</span>
+        <figcaption>Yassine El Fassi — Chef</figcaption>
+      </figure>
+      <div class="chef-copy">
+        <div class="sec-head rv" style="margin-bottom:28px;padding-bottom:18px">
+          <span class="label">04 — Le chef</span><span class="ln"></span><span class="label r">Maison NOIR</span>
+        </div>
+        <blockquote class="rv" style="--d:.05s">« On n’invente rien. On écoute la saison, <b>et on la sert</b>. »</blockquote>
+        <p class="rv" style="--d:.14s">Formé à Lyon, revenu à Meknès pour ouvrir NOIR en 2019. Yassine El Fassi travaille une cuisine simple en apparence — un feu, une argile, trois produits — et c’est précisément là que tout se joue.</p>
+        <p class="rv" style="--d:.22s">Il passe chaque matin par le marché de la ville, goûte, marchande, renonce. Le menu du soir naît de ce qu’il rapporte, jamais d’une idée fixée à l’avance. En cuisine, il parle peu ; le feu, dit-il, parle mieux que lui.</p>
+        <div class="chef-meta rv" style="--d:.3s">
+          <div><span>Formé à</span><strong>Lyon</strong></div>
+          <div><span>De retour à Meknès</span><strong>2019</strong></div>
+          <div><span>Une seule salle</span><strong>24 couverts</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ambiance">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">05 — L’ambiance</span><span class="ln"></span><span class="label r">Quelques fragments</span>
+    </div>
+    <div class="amb-grid">
+      <figure class="tile t1 rv">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="t1a" cx=".5" cy=".62" r=".55"><stop stop-color="#e07a43" stop-opacity=".55"/><stop offset=".5" stop-color="#7a3218" stop-opacity=".25"/><stop offset="1" stop-color="#0b0908" stop-opacity="0"/></radialGradient>
+              <linearGradient id="t1b" x1="300" y1="120" x2="300" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#f0e6d6" stop-opacity=".7"/><stop offset="1" stop-color="#e07a43" stop-opacity=".2"/></linearGradient>
+            </defs>
+            <rect width="600" height="430" fill="#0b0908"/>
+            <rect width="600" height="430" fill="url(#t1a)"/>
+            <path d="M236 350c0-56 40-82 48-132 22 40 46 48 60 12 18-44-12-92 26-140 14 68 54 112 44 176-8 48-46 90-102 90-42 0-76-2-76-6Z" stroke="url(#t1b)" stroke-width="1.4"/>
+            <path d="M278 360c0-36 22-54 28-88 14 26 28 32 40 8 14-26 0-56 22-84 6 40 30 70 24 106-5 32-30 58-62 58-26 0-52 0-52 0Z" stroke="#e07a43" stroke-opacity=".7" stroke-width="1"/>
+            <g fill="#f0e6d6"><circle cx="210" cy="180" r="1.5" opacity=".5"/><circle cx="390" cy="150" r="1.2" opacity=".4"/><circle cx="420" cy="240" r="2" fill="#e07a43" opacity=".6"/><circle cx="170" cy="280" r="1.6" fill="#e07a43" opacity=".5"/><circle cx="330" cy="120" r="1.3" opacity=".4"/></g>
+            <path d="M120 390h360" stroke="#e07a43" stroke-opacity=".2"/>
+          </svg>
+        </div>
+        <figcaption><span>01</span><div><strong>La braise</strong><em>Chêne, du matin au soir</em></div></figcaption>
+      </figure>
+      <figure class="tile t2 rv" style="--d:.08s">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="t2a" cx=".5" cy=".72" r=".5"><stop stop-color="#e07a43" stop-opacity=".8"/><stop offset=".5" stop-color="#a94a1f" stop-opacity=".25"/><stop offset="1" stop-color="#0b0908" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="600" height="430" fill="#0b0908"/>
+            <path d="M150 380V230c0-83 67-150 150-150s150 67 150 150v150Z" fill="#14100c" stroke="#e07a43" stroke-opacity=".35"/>
+            <path d="M190 380V236c0-61 49-110 110-110s110 49 110 110v144Z" fill="#0b0806" stroke="#e07a43" stroke-opacity=".2"/>
+            <ellipse cx="300" cy="330" rx="62" ry="42" fill="url(#t2a)"/>
+            <path d="M150 300h300M150 250h300M150 350h300" stroke="#f0e6d6" stroke-opacity=".06"/>
+            <path d="M300 288c-10 14-16 24-16 34 0 12 8 20 16 20s16-8 16-20c0-10-6-20-16-34Z" fill="#f0e6d6" fill-opacity=".5"/>
+          </svg>
+        </div>
+        <figcaption><span>02</span><div><strong>Le four</strong><em>La porte ouverte sur l’âtre</em></div></figcaption>
+      </figure>
+      <figure class="tile t3 rv" style="--d:.04s">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="430" fill="#0d0a08"/>
+            <ellipse cx="300" cy="220" rx="150" ry="110" fill="none" stroke="#f0e6d6" stroke-opacity=".18"/>
+            <ellipse cx="300" cy="220" rx="110" ry="80" fill="none" stroke="#e07a43" stroke-opacity=".32"/>
+            <ellipse cx="300" cy="220" rx="55" ry="40" fill="#e07a43" fill-opacity=".05" stroke="#f0e6d6" stroke-opacity=".16"/>
+            <ellipse cx="140" cy="120" rx="34" ry="24" fill="none" stroke="#f0e6d6" stroke-opacity=".14"/>
+            <ellipse cx="460" cy="120" rx="34" ry="24" fill="none" stroke="#f0e6d6" stroke-opacity=".14"/>
+            <path d="M120 300l60 40M480 300l-60 40M110 90v70M490 90v70" stroke="#f0e6d6" stroke-opacity=".2"/>
+            <circle cx="300" cy="220" r="5" fill="#e07a43" fill-opacity=".7"/>
+            <path d="M300 50v30M300 360v30" stroke="#e07a43" stroke-opacity=".2"/>
+          </svg>
+        </div>
+        <figcaption><span>03</span><div><strong>La table</strong><em>Vue du dessus, avant le service</em></div></figcaption>
+      </figure>
+      <figure class="tile t4 rv" style="--d:.1s">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="t4a" x1="300" y1="120" x2="300" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#7a3a1e"/><stop offset="1" stop-color="#24110a"/></linearGradient>
+            </defs>
+            <rect width="600" height="430" fill="#0b0908"/>
+            <ellipse cx="300" cy="330" rx="170" ry="34" fill="#1a120d" stroke="#e07a43" stroke-opacity=".3"/>
+            <path d="M300 105 190 330c60 16 160 16 220 0Z" fill="url(#t4a)" stroke="#e07a43" stroke-opacity=".35"/>
+            <path d="M300 150 232 318c38 8 98 8 136 0Z" fill="none" stroke="#f0e6d6" stroke-opacity=".12"/>
+            <circle cx="300" cy="105" r="9" fill="#e07a43" fill-opacity=".6"/>
+            <path d="M250 90c-14-20 14-30 0-50M300 84c-14-20 14-30 0-50M350 90c-14-20 14-30 0-50" stroke="#f0e6d6" stroke-opacity=".18"/>
+            <path d="M180 360h240" stroke="#e07a43" stroke-opacity=".16"/>
+          </svg>
+        </div>
+        <figcaption><span>04</span><div><strong>L’argile</strong><em>Terre cuite, chaleur lente</em></div></figcaption>
+      </figure>
+      <figure class="tile t5 rv" style="--d:.06s">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="430" fill="#0d0a08"/>
+            <g transform="rotate(-28 300 215)">
+              <path d="M180 215h250c20 0 30 8 30 8s-10 8-30 8H180Z" fill="#f0e6d6" fill-opacity=".12" stroke="#f0e6d6" stroke-opacity=".3"/>
+              <rect x="110" y="207" width="80" height="32" rx="4" fill="#2a1710" stroke="#e07a43" stroke-opacity=".5"/>
+              <path d="M300 223h120" stroke="#e07a43" stroke-opacity=".25"/>
+            </g>
+            <path d="M90 320c90-30 160-20 220-40M120 100c60 32 100 40 160 60" stroke="#e07a43" stroke-opacity=".18" fill="none"/>
+            <circle cx="440" cy="90" r="2" fill="#e07a43"/>
+            <circle cx="470" cy="330" r="2" fill="#f0e6d6" fill-opacity=".4"/>
+          </svg>
+        </div>
+        <figcaption><span>05</span><div><strong>Le geste</strong><em>Une lame, un mouvement</em></div></figcaption>
+      </figure>
+      <figure class="tile t6 rv" style="--d:.12s">
+        <div class="tile-art">
+          <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="t6a" cx=".5" cy=".55" r=".5"><stop stop-color="#e07a43" stop-opacity=".28"/><stop offset="1" stop-color="#0b0908" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="600" height="430" fill="#0b0908"/>
+            <rect width="600" height="430" fill="url(#t6a)"/>
+            <g stroke="#f0e6d6" stroke-opacity=".16" fill="none">
+              <path d="M120 380V220c0-70 48-120 120-120s120 50 120 120v160"/>
+              <path d="M160 380V230c0-50 34-86 80-86s80 36 80 86v150"/>
+              <path d="M270 380V240c0-70 48-120 120-120s120 50 120 120v140"/>
+            </g>
+            <g fill="#e07a43" fill-opacity=".5"><circle cx="240" cy="250" r="3"/><circle cx="390" cy="250" r="3"/></g>
+            <path d="M200 380h200M240 400h120" stroke="#f0e6d6" stroke-opacity=".12"/>
+            <path d="M0 380h600" stroke="#e07a43" stroke-opacity=".2"/>
+          </svg>
+        </div>
+        <figcaption><span>06</span><div><strong>La salle</strong><em>Arches, pénombre, voix basses</em></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec maison" id="maison">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">06 — La maison</span><span class="ln"></span><span class="label r">Horaires &amp; adresse</span>
+    </div>
+    <div class="maison-grid">
+      <div class="hours rv">
+        <span class="label">Horaires</span>
+        <div class="hrow"><span>Mardi — Jeudi</span><strong>18:30 — 23:00</strong></div>
+        <div class="hrow"><span>Vendredi — Samedi</span><strong>18:30 — 23:30</strong></div>
+        <div class="hrow"><span>Dimanche — Lundi</span><strong class="closed">Fermé</strong></div>
+        <p class="hnote">Deux services par soir : 18:30 et 21:00.<br>Réservation conseillée, 24 couverts.</p>
+      </div>
+      <div class="address rv" style="--d:.1s">
+        <span class="label">Adresse</span>
+        <p class="addr">12, Derb Sidi Bouamer<br>Médina — Meknès<br>Maroc</p>
+        <p class="note">À quelques pas de la place Lalla Aouda. Accès à pied depuis Bab Mansour ; stationnement à proximité.</p>
+      </div>
+      <div class="house-art rv" style="--d:.18s">
+        <blockquote>« Vingt-quatre couverts, une seule salle, un seul feu. C’est tout ce qu’il nous faut. »</blockquote>
+        <span>— La maison</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec reserver" id="reserver">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">07 — Réservation</span><span class="ln"></span><span class="label r">24 couverts</span>
+    </div>
+    <div class="res-grid">
+      <div class="res-intro">
+        <h2 class="rv">Votre table<br>vous attend.</h2>
+        <p class="rv" style="--d:.1s">Le service se prépare tôt. Dites-nous quand vous souhaitez venir : nous confirmons chaque demande personnellement, sous 24 heures.</p>
+        <div class="res-facts rv" style="--d:.18s">
+          <div><span>Services</span><strong>18:30 · 21:00</strong></div>
+          <div><span>Menu</span><strong>7 services</strong></div>
+          <div><span>Confirmation</span><strong>Sous 24 h</strong></div>
+        </div>
+      </div>
+      <div class="res-panel rv" style="--d:.12s">
+        <form id="resForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="rdate">Date</label>
+              <input id="rdate" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="rservice">Service</label>
+              <select id="rservice" name="service">
+                <option>18:30</option>
+                <option>21:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rguests">Convives</label>
+              <select id="rguests" name="guests">
+                <option>2 personnes</option>
+                <option>3 personnes</option>
+                <option>4 personnes</option>
+                <option>5 personnes</option>
+                <option>6 personnes</option>
+                <option>7 personnes et plus</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rname">Nom</label>
+              <input id="rname" name="name" type="text" placeholder="Votre nom" autocomplete="name" required>
+            </div>
+            <div class="field full">
+              <label for="remail">E-mail</label>
+              <input id="remail" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+            </div>
+            <div class="field full">
+              <label for="rnote">Une note pour la cuisine ?</label>
+              <textarea id="rnote" name="note" placeholder="Allergies, occasion, régime…"></textarea>
+            </div>
+          </div>
+          <button class="btn solid" type="submit">Demander une table
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-fine">Demande sans engagement. Nous répondons sous 24 h.<br>Pour 8 personnes et plus, indiquez-le en note.</p>
+        </form>
+        <div class="res-done" id="resDone" aria-live="polite">
+          <span class="done-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Demande reçue.</h3>
+          <p id="resSummary">Nous vous écrivons sous 24 h pour confirmer votre table.</p>
+          <p>La maison vous remercie. À très vite, dans la pénombre et la chaleur du feu.</p>
+          <button class="btn ghost" type="button" id="resAgain">Nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">08 — Questions</span><span class="ln"></span><span class="label r">Avant de venir</span>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-head">
+        <h2 class="rv">Avant<br>de venir.</h2>
+        <p class="rv" style="--d:.1s">Quelques précisions pour préparer votre soirée. Pour tout le reste, écrivez-nous en même temps que votre réservation.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item rv" style="--d:.02s">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Faut-il réserver ?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Oui, la salle compte vingt-quatre couverts et affiche souvent complet. La réservation se fait en ligne ; nous confirmons chaque table personnellement sous 24 heures.</p></div>
+        </div>
+        <div class="faq-item rv" style="--d:.07s">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Le menu est-il fixe ?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Le Menu Feu comprend sept services et suit le marché. Certains produits peuvent changer au dernier moment, selon la pêche et la saison. La carte à l’unité reste indicative.</p></div>
+        </div>
+        <div class="faq-item rv" style="--d:.12s">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Et les allergies ?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><p>Signalez-les dès la réservation, dans la note prévue à cet effet. La cuisine adapte le parcours quand c’est possible ; les allergènes majeurs sont présents dans plusieurs préparations.</p></div>
+        </div>
+        <div class="faq-item rv" style="--d:.17s">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Peut-on venir avec des enfants ?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><p>La maison accueille les enfants à partir de huit ans, sur demande. Le menu est servi pour l’ensemble de la table ; nous prévoyons une version courte pour les plus jeunes.</p></div>
+        </div>
+        <div class="faq-item rv" style="--d:.22s">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Comment accéder à la salle ?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><p>La maison se trouve dans la médina, à quelques pas de la place Lalla Aouda et de Bab Mansour. L’accès se fait à pied ; un stationnement est disponible à proximité.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="big">NOIR</span>
+        <p>Cuisine de saison, feu ouvert.<br>Argile, braise et patience.<br>Médina — Meknès, Maroc.</p>
+      </div>
+      <div class="foot-col">
+        <span class="label">La maison</span>
+        <a href="#manifeste">Notre histoire</a>
+        <a href="#feu">Le feu</a>
+        <a href="#chef">Le chef</a>
+        <a href="#ambiance">L’ambiance</a>
+      </div>
+      <div class="foot-col">
+        <span class="label">Horaires</span>
+        <p>Mar — Jeu · 18:30–23:00<br>Ven — Sam · 18:30–23:30<br>Dim — Lun · fermé</p>
+      </div>
+      <div class="foot-col">
+        <span class="label">Réservation</span>
+        <p>En ligne uniquement.<br>24 couverts, deux services.</p>
+        <a href="#reserver">Réserver une table</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NOIR — Meknès</span>
+      <span>Concept — Atlas Pixel</span>
+      <a href="#top">Retour en haut</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
